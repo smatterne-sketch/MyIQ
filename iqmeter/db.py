@@ -112,7 +112,16 @@ def connect(path: str) -> sqlite3.Connection:
     con.execute("PRAGMA foreign_keys = ON")
     con.execute("PRAGMA journal_mode = WAL")
     con.executescript(SCHEMA)
+    migrate(con)
     return con
+
+
+def migrate(con: sqlite3.Connection) -> None:
+    """Kleine, idempotente schemamigraties voor bestaande databases."""
+    cols = {r[1] for r in con.execute("PRAGMA table_info(profile)")}
+    if "eigenaar_login" not in cols:
+        # Tailscale-login van wie dit profiel bezit (NULL = nog niet toegewezen / lokaal)
+        con.execute("ALTER TABLE profile ADD COLUMN eigenaar_login TEXT")
 
 
 def sync_questions(con: sqlite3.Connection, questions) -> int:

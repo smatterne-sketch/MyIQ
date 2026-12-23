@@ -21,6 +21,8 @@ for (let i = 0; i < 150; i++) { try { await fetch(`${BASE}/gezond`); break; } ca
 
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/tmp/chrome.sh", headless: true, args: ["--no-sandbox"] });
 const page = await browser.newPage();
+// zoals in productie: alles via Tailscale, eerste gebruiker = eigenaar
+await page.setExtraHTTPHeaders({ "Tailscale-User-Login": "sven@example.com" });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
@@ -43,6 +45,13 @@ try {
   for (const [naam, vp] of [["smartphone", { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ["ipad", { width: 820, height: 1180, isMobile: true, hasTouch: true }], ["laptop", { width: 1366, height: 900 }]]) {
     await page.setViewport(vp);
     await page.goto(BASE + "/#/", { waitUntil: "networkidle0" });
+    if (naam === "smartphone") {
+      // nieuwe gebruiker zonder eigen profiel: welkomscherm; demo kiezen in de profielkeuze
+      await page.waitForFunction(() => /Welkom/.test(document.body.innerText), { timeout: 10000 });
+      ok(true, "nieuwe gebruiker krijgt welkomscherm");
+      const demoId = await page.$$eval("#profielSelect option", (os) => (os.find((o) => /demo/.test(o.textContent)) || {}).value);
+      await page.select("#profielSelect", demoId);
+    }
     await page.waitForSelector(".kaart.hoofd");
     const t = await page.$eval(".kaart.hoofd", (e) => e.innerText);
     if (naam === "smartphone") {
@@ -151,6 +160,17 @@ try {
   ok((await page.$eval(".beheer-preview", (e) => e.innerHTML.length)) > 50, "beheer: voorbeeld laadt bij openen");
   await page.setViewport({ width: 1366, height: 900 });
   await page.screenshot({ path: path.join(OUT, "beheer-laptop.png"), fullPage: false });
+  // ---------- 5. tweede gebruiker (Tailscale-login): ziet niets van de eerste
+  console.log("Tweede gebruiker");
+  await page.setExtraHTTPHeaders({ "Tailscale-User-Login": "petra@example.com" });
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(BASE + "/?herlaad=petra#/", { waitUntil: "networkidle0" });
+  await page.waitForFunction(() => /Welkom/.test(document.body.innerText), { timeout: 10000 });
+  const opties = await page.$$eval("#profielSelect option", (os) => os.map((o) => o.textContent));
+  ok(!opties.some((o) => /Testpersoon/.test(o)), `tweede gebruiker ziet het profiel van de eerste niet (${opties.join(", ")})`);
+  ok(/Je resultaten zijn alleen zichtbaar voor jou/.test(await page.$eval("main", (e) => e.innerText)), "welkomscherm legt privacy uit");
+  ok((await page.$$("a[href='#/beheer']")).length === 0, "tweede gebruiker heeft geen vraagbank-beheer");
+  await page.screenshot({ path: path.join(OUT, "welkom-tweede-gebruiker.png") });
   ok(errors.length === 0, `geen JS-fouten in de console ${errors.join(" | ")}`);
 } catch (e) {
   failures++; console.error("TEST AFGEBROKEN:", e);
