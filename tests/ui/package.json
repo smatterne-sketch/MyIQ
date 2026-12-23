@@ -1,0 +1,8 @@
+{
+  "name": "myiq-ui-tests",
+  "private": true,
+  "type": "module",
+  "description": "Alleen voor UI-tests (dev). De app zelf heeft geen Node-afhankelijkheden.",
+  "scripts": { "test": "node ui.test.mjs" },
+  "devDependencies": { "puppeteer-core": "^24.43.1" }
+}
