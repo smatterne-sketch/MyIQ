@@ -1,0 +1,38 @@
+# MyIQ op de homeserver met een eigen Tailscale-toestel "myiq"
+# -> https://myiq.tail479979.ts.net  (ALLEEN binnen het tailnet, geen Funnel).
+# De app heeft geen poort op de host; alleen de sidecar bereikt hem.
+name: myiq
+services:
+  myiq-app:
+    image: myiq-app:latest
+    container_name: myiq-app
+    env_file:
+      - path: /opt/myiq/app.env
+        required: false
+    volumes:
+      - /opt/myiq/data:/data                 # SQLite-database + back-ups: nooit in git
+    networks: [myiq]
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+
+  myiq-ts:
+    image: tailscale/tailscale:stable
+    container_name: myiq-ts
+    hostname: myiq
+    environment:
+      TS_HOSTNAME: myiq
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"
+      TS_AUTH_ONCE: "true"
+      TS_SERVE_CONFIG: /config/serve.json
+    volumes:
+      - /opt/myiq/ts-state:/var/lib/tailscale
+      - /opt/myiq/src/deploy/homeserver/ts-serve.json:/config/serve.json:ro
+    networks: [myiq]
+    depends_on: [myiq-app]
+    restart: unless-stopped
+
+networks:
+  myiq:
+    name: myiq

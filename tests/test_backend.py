@@ -478,6 +478,36 @@ class TestHonestyAudit(unittest.TestCase):
                             f"score zonder interval-formatter: {line.strip()}")
 
 
+class TestOwnerAndBackup(unittest.TestCase):
+    def test_first_tailscale_user_becomes_owner(self):
+        import tempfile
+        from iqmeter import server as srv
+
+        class H:
+            def __init__(self, login):
+                self.headers = {"Tailscale-User-Login": login} if login else {}
+        with tempfile.TemporaryDirectory() as d:
+            app = srv.App(os.path.join(d, "t.db"), demo_data=False)
+            self.assertTrue(srv.owner_ok(app, H("sven@example.com")))      # eerste = eigenaar
+            self.assertFalse(srv.owner_ok(app, H("petra@example.com")))    # andere gebruiker: geen beheer
+            self.assertTrue(srv.owner_ok(app, H("SVEN@example.com")))
+            app.owner = "petra@example.com, x@y.z"                          # expliciet ingesteld wint
+            self.assertTrue(srv.owner_ok(app, H("petra@example.com")))
+            self.assertFalse(srv.owner_ok(app, H("sven@example.com")))
+
+    def test_backup_roundtrip(self):
+        import sqlite3
+        import tempfile
+        from iqmeter.backup import backup
+        with tempfile.TemporaryDirectory() as d:
+            dbp = os.path.join(d, "m.db")
+            con = db.connect(dbp)
+            pid = svc.create_profile(con, "B", 1980)["id"]
+            out = backup(dbp, os.path.join(d, "backups"), keep=2)
+            n = sqlite3.connect(out).execute("SELECT COUNT(*) FROM profile WHERE id=?", (pid,)).fetchone()[0]
+            self.assertEqual(n, 1)
+
+
 class TestHTTP(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

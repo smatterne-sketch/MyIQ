@@ -12,6 +12,9 @@ MYIQ_HOST=0.0.0.0 MYIQ_PORT=8090 python3 -m iqmeter.server
 Alleen Python 3.11+ standaardbibliotheek (sqlite3, http.server). Geen pip-installatie nodig.
 Omgevingsvariabelen: zie `iqmeter/server.py` (MYIQ_DB, MYIQ_PORT, MYIQ_HOST, MYIQ_EIGENAAR, MYIQ_DEMO).
 
+## Uitrollen op de homeserver
+Zie `docs/uitrol.md`: Docker + eigen Tailscale-toestel → https://myiq.tail479979.ts.net (alleen tailnet).
+
 ## Testen
 ```bash
 python3 -m unittest discover -s tests -v              # backend, kernregels, export, audit (25 tests)
