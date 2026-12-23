@@ -4,9 +4,11 @@ Omgevingsvariabelen:
   MYIQ_DB         pad naar SQLite-bestand (standaard ./.data/myiq.db)
   MYIQ_PORT       poort (standaard 8090)
   MYIQ_HOST       bind-adres (standaard 127.0.0.1)
-  MYIQ_EIGENAAR   Tailscale-login van de eigenaar. Gezet = vraagbank-beheer alleen
-                  voor die login (header Tailscale-User-Login). Niet gezet = beheer
-                  open (lokaal/ontwikkeling).
+  MYIQ_EIGENAAR   Tailscale-login(s) van de eigenaar (komma's). Alleen de eigenaar ziet
+                  het vraagbank-beheer (met de juiste antwoorden).
+                  Niet gezet: de eerste Tailscale-gebruiker die de app opent wordt eigenaar
+                  (opgeslagen naast de database in eigenaar.txt). Zonder Tailscale-header
+                  (lokaal/ontwikkeling) is beheer open.
   MYIQ_DEMO       '0' = geen demo-profiel aanmaken (standaard aan).
 """
 from __future__ import annotations
@@ -45,6 +47,7 @@ class App:
     def __init__(self, db_path: str, demo_data: bool = True, owner: str | None = None):
         self.db_path = db_path
         self.owner = owner
+        self.owner_file = None if db_path == ":memory:" else os.path.join(os.path.dirname(os.path.abspath(db_path)), "eigenaar.txt")
         if db_path != ":memory:":
             os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
         self.con = db.connect(db_path)
@@ -133,10 +136,28 @@ def r_export(app, h, m, body, q):
     return ("raw", content, mime, name)
 
 
+def _stored_owner(app) -> str:
+    if app.owner_file and os.path.exists(app.owner_file):
+        with open(app.owner_file, encoding="utf-8") as f:
+            return f.read().strip()
+    return ""
+
+
 def owner_ok(app, h) -> bool:
-    if not app.owner:
-        return True
-    return (h.headers.get("Tailscale-User-Login") or "").lower() == app.owner.lower()
+    login = (h.headers.get("Tailscale-User-Login") or "").strip().lower()
+    if app.owner:
+        allowed = [x.strip().lower() for x in app.owner.split(",") if x.strip()]
+        return login in allowed
+    if not login:
+        return app.owner_file is None or not os.environ.get("MYIQ_TAILSCALE_VERPLICHT")   # lokaal/ontwikkeling
+    stored = _stored_owner(app)
+    if not stored and app.owner_file:
+        # eerste Tailscale-gebruiker wordt eigenaar (alleen bereikbaar binnen het eigen tailnet)
+        with open(app.owner_file, "w", encoding="utf-8") as f:
+            f.write(login + "\n")
+        os.chmod(app.owner_file, 0o600)
+        stored = login
+    return stored.lower() == login
 
 
 @route("GET", r"/api/beheer/vragen")
@@ -221,6 +242,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.startswith("/api/"):
+            # eigenaar vastleggen bij het eerste bezoek via Tailscale (zoals Depot 79)
+            owner_ok(self.app, self)
             return self._api("GET")
         return self._static()
 

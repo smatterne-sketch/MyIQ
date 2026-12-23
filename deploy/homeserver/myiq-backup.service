@@ -1,0 +1,7 @@
+[Unit]
+Description=MyIQ: back-up van de database
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec myiq-app python3 -m iqmeter.backup
