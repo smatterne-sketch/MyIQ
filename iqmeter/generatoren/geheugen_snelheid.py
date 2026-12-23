@@ -33,10 +33,15 @@ def _ok_digits(seq):
     return True
 
 
-def werkgeheugen(seed: int, prefix="G-WG"):
+PLAN_V1 = [("vooruit", L, 25) for L in range(3, 10)] + [("achteruit", L, 25) for L in range(3, 9)] + [("sorteren", L, 20) for L in range(3, 8)]
+# v1.1: randen (heel kort en heel lang)
+PLAN_RAND = [("vooruit", 3, 15), ("vooruit", 4, 15), ("vooruit", 10, 20), ("achteruit", 3, 10), ("achteruit", 9, 20), ("sorteren", 8, 20)]
+
+
+def werkgeheugen(seed: int, prefix="G-WG", plan=None):
     rng = random.Random(seed)
     out, seen = [], set()
-    plan = [("vooruit", L, 25) for L in range(3, 10)] + [("achteruit", L, 25) for L in range(3, 9)] + [("sorteren", L, 20) for L in range(3, 8)]
+    plan = plan or PLAN_V1
     for kind, L, n in plan:
         made, tries = 0, 0
         while made < n and tries < 2000:
@@ -73,13 +78,13 @@ def werkgeheugen(seed: int, prefix="G-WG"):
 CODE = {"cirkel": "1", "driehoek": "2", "vierkant": "3", "ster": "4", "ruit": "5", "kruis": "6"}
 
 
-def snelheid(seed: int, count: int = 300, prefix="G-SN"):
+def snelheid(seed: int, count: int = 300, prefix="G-SN", rate_filter=None, L_range=(4, 9), T_range=(8, 14)):
     rng = random.Random(seed)
     sym = list(CODE)
     out, seen = [], set()
     while len(out) < count:
-        L = rng.randint(4, 9)
-        T = rng.randint(8, 14)
+        L = rng.randint(*L_range)
+        T = rng.randint(*T_range)
         seq = [rng.choice(sym) for _ in range(L)]
         if any(seq[i] == seq[i + 1] for i in range(L - 1)) or tuple(seq) in seen:
             continue
@@ -87,6 +92,8 @@ def snelheid(seed: int, count: int = 300, prefix="G-SN"):
         rate = L / T
         b = (rate - 0.55) / 0.15
         if not -2.8 <= b <= 2.8:
+            continue
+        if rate_filter and not rate_filter(b):
             continue
         ans = "".join(CODE[s] for s in seq)
         inh, sl = open_("Zet zo snel mogelijk elk symbool om naar zijn cijfer volgens de legende bovenaan.", ans, "getal",

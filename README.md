@@ -31,4 +31,5 @@ python3 tools/maak_handvragen.py                      # 30 handvragen + regelche
 - Ongekalibreerde moeilijkheid: ERF + apart niveau-interval. Zie `docs/kalibratie-onzekerheid.md`.
 - Checkpoint 3: vraagbank v1, 2262 vragen uit generatoren. Zie `docs/vraagbank-v1.md`.
   Opnieuw bouwen: `python3 tools/bouw_vraagbank.py` (weigert bestaande vragen te wijzigen).
-- Volgende: vraagbank v1.1 (meer randvragen, tweede verbale woordenlijst), checkpoint 4 (echte weken), daarna deployment homeserver.
+- Vraagbank v1.1: 3494 actieve vragen (randvragen + tweede verbale woordenlijst), volstaat > 1 jaar. Zie `docs/vraagbank-v1.md`.
+- Volgende: checkpoint 4 (echte weken), checkpoint 5 (eerlijkheidsaudit), daarna deployment homeserver.

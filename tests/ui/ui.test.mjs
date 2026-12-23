@@ -146,7 +146,7 @@ try {
   await page.goto(BASE + "/#/uitleg", { waitUntil: "networkidle0" }); await auditText("uitleg");
   await page.goto(BASE + "/#/beheer", { waitUntil: "networkidle0" }); await page.waitForSelector("table.beheer");
   ok((await page.$$("table.beheer tbody tr")).length === 50, "beheer: gepagineerd (50 per pagina)");
-  ok(/Vraagbank \(2\d{3}\)/.test(await page.$eval("h1", (e) => e.textContent)), "beheer: vraagbank v1 > 2000 vragen");
+  ok(Number(((await page.$eval("h1", (e) => e.textContent)).match(/\((\d+)\)/) || [])[1]) > 3000, "beheer: vraagbank v1.1 > 3000 vragen");
   await page.click("details[data-preview] summary"); await sleep(200);
   ok((await page.$eval(".beheer-preview", (e) => e.innerHTML.length)) > 50, "beheer: voorbeeld laadt bij openen");
   await page.setViewport({ width: 1366, height: 900 });

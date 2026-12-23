@@ -1,0 +1,1391 @@
+{
+"_meta": {
+"methode": "blinde beoordeling door tweede AI (opus), 23-12-2026; ok = blind antwoord gelijk aan bedoeld én eenduidig"
+},
+"G-VB2-0001": {
+"ok": true,
+"blind_antwoord": "vochtig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0002": {
+"ok": true,
+"blind_antwoord": "gering",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0003": {
+"ok": true,
+"blind_antwoord": "verhalen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0004": {
+"ok": true,
+"blind_antwoord": "zien",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0005": {
+"ok": true,
+"blind_antwoord": "steun",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0006": {
+"ok": true,
+"blind_antwoord": "opdracht",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0007": {
+"ok": true,
+"blind_antwoord": "route",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0008": {
+"ok": false,
+"blind_antwoord": "gezet",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Stevig' wordt ook verhullend gebruikt voor dik."
+},
+"G-VB2-0009": {
+"ok": false,
+"blind_antwoord": "proper",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "In Vlaanderen betekent 'schoon' mooi."
+},
+"G-VB2-0010": {
+"ok": false,
+"blind_antwoord": "gereed",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Bereid' kan ook; in Vlaanderen betekent klaar ook helder."
+},
+"G-VB2-0011": {
+"ok": true,
+"blind_antwoord": "vergissing",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0012": {
+"ok": true,
+"blind_antwoord": "twist",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0013": {
+"ok": true,
+"blind_antwoord": "spoedig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0014": {
+"ok": true,
+"blind_antwoord": "ledig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0015": {
+"ok": true,
+"blind_antwoord": "smerig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0016": {
+"ok": true,
+"blind_antwoord": "vreemd",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0017": {
+"ok": true,
+"blind_antwoord": "plaats",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0018": {
+"ok": false,
+"blind_antwoord": "onnozel",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Lomp' kan ook dom betekenen."
+},
+"G-VB2-0019": {
+"ok": true,
+"blind_antwoord": "inval",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0020": {
+"ok": true,
+"blind_antwoord": "afschrikken",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0021": {
+"ok": true,
+"blind_antwoord": "prachtig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0022": {
+"ok": false,
+"blind_antwoord": "nauwgezet",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "Zowel nauwkeurig als nauwgezet zijn synoniemen."
+},
+"G-VB2-0023": {
+"ok": true,
+"blind_antwoord": "voorzien",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0024": {
+"ok": true,
+"blind_antwoord": "begrip",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0025": {
+"ok": true,
+"blind_antwoord": "evalueren",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0026": {
+"ok": true,
+"blind_antwoord": "ondermijnen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0027": {
+"ok": true,
+"blind_antwoord": "heftig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0028": {
+"ok": true,
+"blind_antwoord": "achterdochtig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0029": {
+"ok": true,
+"blind_antwoord": "berustend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0030": {
+"ok": true,
+"blind_antwoord": "pienter",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0031": {
+"ok": true,
+"blind_antwoord": "zelfingenomen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0032": {
+"ok": true,
+"blind_antwoord": "kalmeren",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0033": {
+"ok": true,
+"blind_antwoord": "missen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0034": {
+"ok": false,
+"blind_antwoord": "beteuterd",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "Ook bedeesd en bedrukt liggen dicht bij bedremmeld."
+},
+"G-VB2-0035": {
+"ok": false,
+"blind_antwoord": "hardnekkig",
+"overeenkomst": false,
+"eenduidig": false,
+"opmerking": "'Hardnekkig' ook verdedigbaar."
+},
+"G-VB2-0036": {
+"ok": true,
+"blind_antwoord": "achteloos",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0037": {
+"ok": true,
+"blind_antwoord": "verfrissend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0038": {
+"ok": false,
+"blind_antwoord": "ondoordacht",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "Onbesuisd is ook een synoniem."
+},
+"G-VB2-0039": {
+"ok": false,
+"blind_antwoord": "ophemelen",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Verheffen' kan ook lof uitdrukken."
+},
+"G-VB2-0040": {
+"ok": true,
+"blind_antwoord": "absurd",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0041": {
+"ok": true,
+"blind_antwoord": "aarzelen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0042": {
+"ok": false,
+"blind_antwoord": "uitgelaten",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "Baldadig = eerder vernielzuchtig; twijfelachtig synoniem."
+},
+"G-VB2-0043": {
+"ok": true,
+"blind_antwoord": "haastig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0044": {
+"ok": true,
+"blind_antwoord": "geërgerd",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0045": {
+"ok": true,
+"blind_antwoord": "tijdig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0046": {
+"ok": true,
+"blind_antwoord": "roekeloos",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0047": {
+"ok": true,
+"blind_antwoord": "ootmoedig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0048": {
+"ok": true,
+"blind_antwoord": "hoogdravend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0049": {
+"ok": true,
+"blind_antwoord": "talmen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0050": {
+"ok": false,
+"blind_antwoord": "nors",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Bits' ook verdedigbaar."
+},
+"G-VB2-0051": {
+"ok": true,
+"blind_antwoord": "ondeugend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0052": {
+"ok": true,
+"blind_antwoord": "onvermoeibaar",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0053": {
+"ok": true,
+"blind_antwoord": "uitdagend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0054": {
+"ok": true,
+"blind_antwoord": "gul",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0055": {
+"ok": true,
+"blind_antwoord": "duurzaam",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0056": {
+"ok": false,
+"blind_antwoord": "ontsteld",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Ontdaan' is ook een synoniem."
+},
+"G-VB2-0057": {
+"ok": true,
+"blind_antwoord": "onderdanig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0058": {
+"ok": true,
+"blind_antwoord": "zuur",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0059": {
+"ok": true,
+"blind_antwoord": "onverschillig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0060": {
+"ok": false,
+"blind_antwoord": "zegswijze",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Spreekwoord' ligt dichtbij."
+},
+"G-VB2-0061": {
+"ok": true,
+"blind_antwoord": "spottend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0062": {
+"ok": true,
+"blind_antwoord": "nuchter",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0063": {
+"ok": true,
+"blind_antwoord": "veronderstelling",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0064": {
+"ok": false,
+"blind_antwoord": "naamloos",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Nameloos' is ook een synoniem."
+},
+"G-VB2-0065": {
+"ok": true,
+"blind_antwoord": "kies",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0066": {
+"ok": true,
+"blind_antwoord": "tweeslachtig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0067": {
+"ok": true,
+"blind_antwoord": "doorslaggevend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0068": {
+"ok": true,
+"blind_antwoord": "alledaags",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0069": {
+"ok": true,
+"blind_antwoord": "buitensporig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0070": {
+"ok": false,
+"blind_antwoord": "verbijsterd",
+"overeenkomst": false,
+"eenduidig": false,
+"opmerking": "'Verbijsterd' ook een synoniem."
+},
+"G-VB2-0071": {
+"ok": true,
+"blind_antwoord": "onconventioneel",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0072": {
+"ok": true,
+"blind_antwoord": "schijnbare tegenstrijdigheid",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0073": {
+"ok": true,
+"blind_antwoord": "vredig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0074": {
+"ok": true,
+"blind_antwoord": "laag",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0075": {
+"ok": true,
+"blind_antwoord": "huilen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0076": {
+"ok": true,
+"blind_antwoord": "buiten",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0077": {
+"ok": true,
+"blind_antwoord": "oud",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0078": {
+"ok": true,
+"blind_antwoord": "vertrekken",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0079": {
+"ok": true,
+"blind_antwoord": "nacht",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0080": {
+"ok": true,
+"blind_antwoord": "leeg",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0081": {
+"ok": true,
+"blind_antwoord": "verkopen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0082": {
+"ok": true,
+"blind_antwoord": "antwoorden",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0083": {
+"ok": false,
+"blind_antwoord": "zuur",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Bitter' ook een gangbaar tegengestelde van zoet."
+},
+"G-VB2-0084": {
+"ok": true,
+"blind_antwoord": "zwak",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0085": {
+"ok": true,
+"blind_antwoord": "glad",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0086": {
+"ok": true,
+"blind_antwoord": "veraf",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0087": {
+"ok": true,
+"blind_antwoord": "schuldig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0088": {
+"ok": true,
+"blind_antwoord": "ontkennen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0089": {
+"ok": true,
+"blind_antwoord": "volhouden",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0090": {
+"ok": true,
+"blind_antwoord": "dood",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0091": {
+"ok": true,
+"blind_antwoord": "minderheid",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0092": {
+"ok": true,
+"blind_antwoord": "overschatten",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0093": {
+"ok": true,
+"blind_antwoord": "vernederen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0094": {
+"ok": false,
+"blind_antwoord": "hoogmoed",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Trots' ook verdedigbaar."
+},
+"G-VB2-0095": {
+"ok": true,
+"blind_antwoord": "vrijpostig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0096": {
+"ok": true,
+"blind_antwoord": "lui",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0097": {
+"ok": true,
+"blind_antwoord": "openbaar",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0098": {
+"ok": true,
+"blind_antwoord": "acuut",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0099": {
+"ok": true,
+"blind_antwoord": "verergeren",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0100": {
+"ok": true,
+"blind_antwoord": "goedgelovig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0101": {
+"ok": false,
+"blind_antwoord": "vooruitgang",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Achteruitgang' ook verdedigbaar."
+},
+"G-VB2-0102": {
+"ok": true,
+"blind_antwoord": "extrinsiek",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0103": {
+"ok": true,
+"blind_antwoord": "extravert",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0104": {
+"ok": true,
+"blind_antwoord": "genotzucht",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0105": {
+"ok": true,
+"blind_antwoord": "digitaal",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0106": {
+"ok": true,
+"blind_antwoord": "omkeerbaar",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0107": {
+"ok": true,
+"blind_antwoord": "dialoog",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0108": {
+"ok": true,
+"blind_antwoord": "macro",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0109": {
+"ok": true,
+"blind_antwoord": "vrijzinnig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0110": {
+"ok": true,
+"blind_antwoord": "asynchroon",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0111": {
+"ok": true,
+"blind_antwoord": "poëtisch",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0112": {
+"ok": true,
+"blind_antwoord": "welluidendheid",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0113": {
+"ok": true,
+"blind_antwoord": "onbrandbaar",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0114": {
+"ok": true,
+"blind_antwoord": "mensenvriend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0115": {
+"ok": true,
+"blind_antwoord": "dactylus",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0116": {
+"ok": true,
+"blind_antwoord": "kapelaan",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0117": {
+"ok": true,
+"blind_antwoord": "vest",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0118": {
+"ok": true,
+"blind_antwoord": "blues",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0119": {
+"ok": true,
+"blind_antwoord": "amfibrachys",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0120": {
+"ok": true,
+"blind_antwoord": "sleutelbeen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0121": {
+"ok": true,
+"blind_antwoord": "jambe",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0122": {
+"ok": true,
+"blind_antwoord": "sjaal",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0123": {
+"ok": true,
+"blind_antwoord": "trias",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0124": {
+"ok": true,
+"blind_antwoord": "kardinaal",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0125": {
+"ok": true,
+"blind_antwoord": "federatie",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0126": {
+"ok": true,
+"blind_antwoord": "nootmuskaat",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0127": {
+"ok": true,
+"blind_antwoord": "scheenbeen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0128": {
+"ok": true,
+"blind_antwoord": "spondee",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0129": {
+"ok": true,
+"blind_antwoord": "kurkuma",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0130": {
+"ok": true,
+"blind_antwoord": "rok",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0131": {
+"ok": true,
+"blind_antwoord": "kruidnagel",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0132": {
+"ok": true,
+"blind_antwoord": "ordovicium",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0133": {
+"ok": true,
+"blind_antwoord": "jas",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0134": {
+"ok": true,
+"blind_antwoord": "devoon",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0135": {
+"ok": true,
+"blind_antwoord": "siluur",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0136": {
+"ok": true,
+"blind_antwoord": "hockey",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0137": {
+"ok": true,
+"blind_antwoord": "reggae",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0138": {
+"ok": true,
+"blind_antwoord": "hemd",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0139": {
+"ok": true,
+"blind_antwoord": "trochee",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0140": {
+"ok": true,
+"blind_antwoord": "anapest",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0141": {
+"ok": true,
+"blind_antwoord": "pastoor",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0142": {
+"ok": true,
+"blind_antwoord": "sperwer",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0143": {
+"ok": true,
+"blind_antwoord": "tram",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0144": {
+"ok": true,
+"blind_antwoord": "vliegtuig",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0145": {
+"ok": true,
+"blind_antwoord": "metro",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0146": {
+"ok": true,
+"blind_antwoord": "jura",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0147": {
+"ok": true,
+"blind_antwoord": "wielrennen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0148": {
+"ok": true,
+"blind_antwoord": "flamenco",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0149": {
+"ok": true,
+"blind_antwoord": "republiek",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0150": {
+"ok": true,
+"blind_antwoord": "borstbeen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0151": {
+"ok": true,
+"blind_antwoord": "miauwen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0152": {
+"ok": true,
+"blind_antwoord": "loeien",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0153": {
+"ok": true,
+"blind_antwoord": "hinniken",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0154": {
+"ok": true,
+"blind_antwoord": "balken",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0155": {
+"ok": true,
+"blind_antwoord": "brullen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0156": {
+"ok": false,
+"blind_antwoord": "oehoeën",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Oehoeën' is geen gangbaar werkwoord."
+},
+"G-VB2-0157": {
+"ok": false,
+"blind_antwoord": "sissen",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "Vraagstam gebruikt ongangbaar 'oehoeën' (eigen keuze bij nalezen)."
+},
+"G-VB2-0158": {
+"ok": true,
+"blind_antwoord": "blaffen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0159": {
+"ok": true,
+"blind_antwoord": "rubber",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0160": {
+"ok": true,
+"blind_antwoord": "was",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0161": {
+"ok": true,
+"blind_antwoord": "brons",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0162": {
+"ok": true,
+"blind_antwoord": "riet",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0163": {
+"ok": true,
+"blind_antwoord": "klei",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0164": {
+"ok": true,
+"blind_antwoord": "canvas",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0165": {
+"ok": true,
+"blind_antwoord": "schors",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0166": {
+"ok": true,
+"blind_antwoord": "glas",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0167": {
+"ok": false,
+"blind_antwoord": "leerling",
+"overeenkomst": true,
+"eenduidig": false,
+"opmerking": "'Pupil' betekent ook leerling."
+},
+"G-VB2-0168": {
+"ok": true,
+"blind_antwoord": "cliënt",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0169": {
+"ok": true,
+"blind_antwoord": "klant",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0170": {
+"ok": true,
+"blind_antwoord": "gast",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0171": {
+"ok": true,
+"blind_antwoord": "passagier",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0172": {
+"ok": true,
+"blind_antwoord": "pupil",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0173": {
+"ok": true,
+"blind_antwoord": "huurder",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0174": {
+"ok": true,
+"blind_antwoord": "patiënt",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0175": {
+"ok": true,
+"blind_antwoord": "rechtbank",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0176": {
+"ok": true,
+"blind_antwoord": "cockpit",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0177": {
+"ok": true,
+"blind_antwoord": "klooster",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0178": {
+"ok": true,
+"blind_antwoord": "toneel",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0179": {
+"ok": true,
+"blind_antwoord": "mijn",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0180": {
+"ok": true,
+"blind_antwoord": "brouwerij",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0181": {
+"ok": true,
+"blind_antwoord": "observatorium",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0182": {
+"ok": true,
+"blind_antwoord": "bakkerij",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0183": {
+"ok": true,
+"blind_antwoord": "koe",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0184": {
+"ok": true,
+"blind_antwoord": "hen",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0185": {
+"ok": true,
+"blind_antwoord": "ooi",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0186": {
+"ok": true,
+"blind_antwoord": "zeug",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0187": {
+"ok": true,
+"blind_antwoord": "eend",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0188": {
+"ok": true,
+"blind_antwoord": "gans",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0189": {
+"ok": true,
+"blind_antwoord": "geit",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0190": {
+"ok": true,
+"blind_antwoord": "merrie",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0191": {
+"ok": true,
+"blind_antwoord": "hout",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0192": {
+"ok": true,
+"blind_antwoord": "melk",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0193": {
+"ok": true,
+"blind_antwoord": "biet",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0194": {
+"ok": true,
+"blind_antwoord": "graan",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0195": {
+"ok": true,
+"blind_antwoord": "vlas",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0196": {
+"ok": true,
+"blind_antwoord": "cocon",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0197": {
+"ok": true,
+"blind_antwoord": "cacao",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+},
+"G-VB2-0198": {
+"ok": true,
+"blind_antwoord": "druif",
+"overeenkomst": true,
+"eenduidig": true,
+"opmerking": ""
+}
+}

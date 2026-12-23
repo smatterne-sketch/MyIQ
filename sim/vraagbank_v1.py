@@ -30,7 +30,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 def bank():
     items = []
     for p in sorted(glob.glob(os.path.join(ROOT, "data", "vragen", "*.json"))):
-        items += [q.params for q in load_items(p)]
+        items += [q.params for q in load_items(p) if q.raw["status"] == "actief"]
     return items
 
 
