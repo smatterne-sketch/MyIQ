@@ -1,0 +1,10 @@
+# Scripts en configuratie draaien op Linux (homeserver/container): altijd LF, ook bij uitchecken op Windows
+*.sh text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.service text eol=lf
+*.timer text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+*.png binary
