@@ -103,18 +103,18 @@ class TestVraagbankV1(unittest.TestCase):
         import glob
         cls.items = []
         for path in sorted(glob.glob(os.path.join(ROOT, "data", "vragen", "gen-*.json"))):
-            cls.items += [q.raw for q in load_items(path)]
+            cls.items += [q.raw for q in load_items(path) if q.raw["status"] != "afgekeurd"]
 
     def test_size_and_distribution(self):
         per = {}
         for q in self.items:
             per[q["domein"]] = per.get(q["domein"], 0) + 1
         self.assertGreaterEqual(sum(per.values()), 600)
-        self.assertTrue(all(per.get(d, 0) >= 250 for d in DOMAINS), per)
+        self.assertTrue(all(per.get(d, 0) >= 400 for d in DOMAINS), per)
         for d in DOMAINS:
             bs = [q["b"] for q in self.items if q["domein"] == d]
-            self.assertLess(min(bs), -1.0, d)
-            self.assertGreater(max(bs), 1.4, d)
+            self.assertGreaterEqual(sum(1 for b in bs if b <= -1.5), 50, d)   # v1.1: genoeg makkelijke vragen
+            self.assertGreaterEqual(sum(1 for b in bs if b >= 1.5), 30, d)    # en genoeg moeilijke
 
     def test_ids_unique_and_generator_source(self):
         ids = [q["id"] for q in self.items]
@@ -137,10 +137,44 @@ class TestVraagbankV1(unittest.TestCase):
                 self.assertEqual(hits, [q["sleutel"]["juist"]], q["id"])
 
     def test_verbal_all_validated(self):
-        val = json.load(open(os.path.join(ROOT, "data", "bronnen", "verbaal_validatie.json"), encoding="utf-8"))
+        val = {}
+        for f in ("verbaal_validatie.json", "verbaal2_validatie.json"):
+            val.update(json.load(open(os.path.join(ROOT, "data", "bronnen", f), encoding="utf-8")))
         for q in self.items:
             if q["domein"] == "verbaal":
                 self.assertTrue(val[q["id"]]["ok"], q["id"])
+                self.assertTrue(val[q["id"]]["overeenkomst"], q["id"])
+
+    def test_lexicon2_no_overlap_with_lexicon1(self):
+        from iqmeter.generatoren import lexicon_nl as L1, lexicon_nl_2 as L2
+        t1 = {w for w, _, _ in L1.SYNONIEMEN + L1.ANTONIEMEN}
+        t2 = [w for w, _, _ in L2.SYNONIEMEN + L2.ANTONIEMEN]
+        self.assertEqual(set(t2) & t1, set())
+        self.assertEqual(len(t2), len(set(t2)))
+
+    def test_identical_figure_exactly_one(self):
+        from iqmeter.generatoren.common import norm
+        n = 0
+        for q in self.items:
+            if q["type"] == "identiek":
+                n += 1
+                shape = norm([tuple(c) for c in q["inhoud"]["figuur"]["blokken"]])
+                hits = [i for i, o in enumerate(q["inhoud"]["opties"]) if norm([tuple(c) for c in o["blokken"]]) == shape]
+                self.assertEqual(hits, [q["sleutel"]["juist"]], q["id"])
+        self.assertGreater(n, 100)
+
+    def test_no_content_duplicates_across_bank(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bouw", os.path.join(ROOT, "tools", "bouw_vraagbank.py"))
+        bouw = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bouw)
+        keys = [bouw.inhoudssleutel(q) for q in self.items]
+        seen, dups = set(), []
+        for q, k in zip(self.items, keys):
+            if k in seen:
+                dups.append(q["id"])
+            seen.add(k)
+        self.assertEqual(dups, [])
         self.assertFalse(any(q["id"] == "G-VB-0072" for q in self.items))  # afgekeurd: 'pertinent' (Vlaams anders)
 
     def test_options_distinct(self):

@@ -186,3 +186,91 @@ def kwantitatief(seed: int, per_template: int = 30, prefix="G-KW"):
             out.append(item(f"{prefix}-{len(out) + 1:04d}", "kwantitatief", name, 1.3, clamp(b + rng.gauss(0, 0.1)), 90, 45, False, inh, sl, why,
                             f"kwantitatief/{name}/1", {"sjabloon": name}, seed, {"methode": "regelcheck", "resultaat": "antwoord berekend, geheel en positief"}))
     return out
+
+
+# ---------------------------------------------------------------- v1.1: extra sjablonen (randen)
+def _t_inhalen(rng):
+    v1 = rng.choice([40, 50, 60, 72, 80])
+    v2 = rng.choice([v for v in (60, 75, 90, 100, 120, 150) if v > v1])
+    d = rng.choice([15, 20, 30, 45, 60])
+    t = v1 * d / (v2 - v1)   # minuten na vertrek B
+    if t != int(t) or t > 600:
+        return None
+    return (f"Auto A vertrekt aan {v1} km/u. {d} minuten later vertrekt auto B van dezelfde plek, dezelfde weg op, aan {v2} km/u. "
+            f"Na hoeveel minuten rijden van auto B haalt B auto A in?", int(t), 1.5,
+            f"A heeft {v1 * d / 60:g} km voorsprong; B wint {v2 - v1} km/u → {int(t)} min.", (v1, v2, d))
+
+
+def _t_mengen(rng):
+    x, y = rng.choice([1, 2, 3, 4]), rng.choice([1, 2, 3, 4])
+    p1, p2 = rng.choice([5, 10, 20, 30, 40]), rng.choice([20, 50, 60, 80, 90])
+    if p1 == p2:
+        return None
+    m = (x * p1 + y * p2) / (x + y)
+    if m != int(m):
+        return None
+    return (f"Je mengt {x} liter siroop met {p1}% suiker met {y} liter siroop met {p2}% suiker. Hoeveel procent suiker heeft het mengsel?",
+            int(m), 1.3, f"({x}·{p1} + {y}·{p2}) / {x + y} = {int(m)}%.", (x, p1, y, p2))
+
+
+def _t_terugrekenen(rng):
+    pct = rng.choice([10, 20, 25, 40, 50, 60, 75])
+    orig = rng.choice([40, 60, 80, 100, 120, 160, 200, 240, 400])
+    after = orig * (100 - pct) / 100
+    if after != int(after):
+        return None
+    return (f"Na {pct}% korting kost een fiets nog € {int(after)}. Wat was de oorspronkelijke prijs in euro?", orig, 1.1,
+            f"{int(after)} is {100 - pct}% van de oude prijs → {int(after)} / {(100 - pct) / 100:g} = {orig} (niet {int(after)} + {pct}%).", (pct, orig))
+
+
+def _t_klas(rng):
+    a, b = rng.choice([(2, 3), (3, 5), (4, 5), (3, 4), (5, 7), (2, 5)])
+    k = rng.choice([2, 3, 4, 5, 6])
+    return (f"In een groep is de verhouding jongens : meisjes = {a} : {b}. Er zijn {b * k} meisjes. Hoeveel personen telt de groep?",
+            (a + b) * k, 0.4, f"{b * k} / {b} = {k} per deel; {a + b} delen = {(a + b) * k}.", (a, b, k))
+
+
+def _t_wisselgeld(rng):
+    n, p = rng.randint(2, 5), rng.choice([1, 2, 3, 4])
+    betaal = rng.choice([v for v in (10, 20, 50) if v > n * p])
+    return (f"Je koopt {n} broodjes van € {p} en betaalt met een briefje van € {betaal}. Hoeveel euro krijg je terug?", betaal - n * p, -2.0,
+            f"{betaal} − {n}·{p} = {betaal - n * p}.", (n, p, betaal))
+
+
+def _t_minuten(rng):
+    h, m = rng.randint(1, 3), rng.choice([5, 10, 15, 20, 25, 30, 35, 40, 45, 50])
+    return (f"Een film duurt {h} uur en {m} minuten. Hoeveel minuten is dat in totaal?", 60 * h + m, -1.7, f"{h}·60 + {m} = {60 * h + m}.", (h, m))
+
+
+def _t_helft(rng):
+    n = rng.choice([8, 12, 16, 20, 24, 40, 60, 80, 100])
+    q = rng.choice([("de helft", 2), ("een kwart", 4)])
+    if n % q[1]:
+        return None
+    return (f"Hoeveel is {q[0]} van {n}?", n // q[1], -2.3, f"{n} / {q[1]} = {n // q[1]}.", (n, q[1]))
+
+
+EXTRA = {"inhalen": _t_inhalen, "mengen": _t_mengen, "terugrekenen": _t_terugrekenen, "klas_verhouding": _t_klas,
+         "wisselgeld": _t_wisselgeld, "minuten": _t_minuten, "helft_kwart": _t_helft}
+
+
+def kwantitatief_extra(seed: int, per_template: int = 25, prefix="G-KW2"):
+    rng = random.Random(seed)
+    out, seen = [], set()
+    for name, fn in EXTRA.items():
+        made, tries = 0, 0
+        while made < per_template and tries < 800:
+            tries += 1
+            r = fn(rng)
+            if not r:
+                continue
+            text, ans, b, why, key = r
+            if (name, key) in seen or not (isinstance(ans, int) and 0 < ans < 100000):
+                continue
+            seen.add((name, key))
+            made += 1
+            inh, sl = open_(text, ans)
+            out.append(item(f"{prefix}-{len(out) + 1:04d}", "kwantitatief", name, 1.3, clamp(b + rng.gauss(0, 0.1)), 120 if b > 1 else 60, 45, False,
+                            inh, sl, why, f"kwantitatief/{name}/1", {"sjabloon": name}, seed,
+                            {"methode": "regelcheck", "resultaat": "antwoord berekend, geheel en positief"}))
+    return out

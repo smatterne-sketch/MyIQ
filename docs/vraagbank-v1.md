@@ -45,3 +45,33 @@ Ware parameters = aangenomen + fout volgens de onzekerheidsaannames + systematis
    - een tweede verbale woordenlijst (opnieuw blind gevalideerd), want verbaal is de bottleneck.
 3. Bekende zwakte: sjablonen en woordenlijsten zijn herkenbaar. Wie een sjabloon doorheeft,
    wordt er sneller in (een vorm van oefeneffect die ook na de inloopfase kan bestaan).
+
+---
+
+# Vraagbank v1.1 (23 december 2026)
+
+**3473 gegenereerde vragen + 30 handvragen; 3494 actief** (9 automatisch afgekeurd als inhoudelijk dubbel).
+
+Toegevoegd, in aparte bestanden `gen-v11-*.json` (v1-vragen onaangeroerd, bewaakt door het bouwscript):
+- **Randvragen** met nieuwe seeds: heel makkelijke en heel moeilijke reeksen en matrices, drie-bewerkingen en
+  het nieuwe makkelijke type ‘precies dezelfde figuur’, 7 nieuwe kwantitatieve sjablonen (inhalen, mengen,
+  terugrekenen na korting, verhoudingen in een groep, wisselgeld, minuten, helft/kwart), langere en kortere
+  cijferreeksen (tot 10 vooruit, 9 achteruit, 8 sorteren) en snelheidsitems aan beide uitersten.
+- **Tweede verbale woordenlijst** (`lexicon_nl_2.py`): geen doelwoorden uit lijst 1, nadruk op heel gangbare en
+  zeldzame woorden. Afleiders door AI 1 (5 vooraf handmatig vervangen omdat ze synoniem waren van het juiste
+  antwoord), blinde controle door AI 2: 198 → **177 goedgekeurd**. Afgekeurd o.a. ‘schoon’ en ‘klaar’
+  (Vlaams anders), ‘baldadig’ (twijfelachtig synoniem), ‘oehoeën’ (geen gangbaar woord).
+- **Dubbels over de hele bank** worden bij het bouwen herkend (zelfde reeks, zelfde blokfiguur, zelfde cijferreeks,
+  zelfde vraagtekst) en op ‘afgekeurd’ gezet. Dat ving 6 gegenereerde vragen die gelijk waren aan een handvraag
+  (bv. spiegelklok 3:40) en 3 reeksen die twee generatoren toevallig allebei maakten.
+
+## Simulatie v1.1 (`docs/simulatie-vraagbank-v1-1.md`)
+| | v1 | v1.1 |
+|---|---|---|
+| Bank volstaat (1 sessie/week) | tot week 49 | langer dan 52 weken |
+| Meetmarge week 52, θ = −1 | ±15,0 | ±13,3 |
+| Meetmarge week 52, θ = +2 | ±18,3 | ±13,9 |
+| Meetmarge week 52, θ = 0 / +1 | ±10,9 / ±13,6 | ±11,5 / ±11,4 |
+| Dekking één sessie | 92,5–96,5% | 93–97,5% |
+
+Verbaal blijft het kleinste domein (470 actief ≈ 78 weken). Een derde woordenlijst kan later met hetzelfde proces.

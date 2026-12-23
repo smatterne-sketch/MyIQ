@@ -185,3 +185,43 @@ def drie_bewerkingen(seed: int, count: int, prefix="G-RU-DB"):
                         f"Bewerkingen: {stappen}.", "drie_bewerkingen/1", {"blokken": n, "bewerkingen": keys}, seed,
                         {"methode": "regelcheck", "resultaat": "precies één exacte match"}))
     return out
+
+
+def identiek(seed: int, count: int, prefix="G-RU-ID"):
+    """Makkelijk (v1.1): 'Welke figuur is precies dezelfde?' Afleiders = andere figuren met evenveel
+    blokjes (geen draaiing ervan), soms één spiegelbeeld (iets moeilijker).
+    b = −2,3 + 0,1·(blokken − 5) + 0,5 bij spiegel-afleider. Regelcheck: precies één exacte match."""
+    rng = random.Random(seed)
+    out, seen = [], set()
+    tries = 0
+    while len(out) < count and tries < count * 100:
+        tries += 1
+        n = rng.choice([5, 6, 7, 8])
+        shape = random_polyomino(rng, n)
+        if not asymmetric(shape) or not _fits(shape):
+            continue
+        canon = min(orientations(shape))
+        if canon in seen:
+            continue
+        with_mirror = rng.random() < 0.4
+        dis = [mirror(shape)] if with_mirror else []
+        guard = 0
+        while len(dis) < 4 and guard < 200:
+            guard += 1
+            o = random_polyomino(rng, n)
+            if _fits(o) and o not in orientations(shape) and all(o not in orientations(x) for x in dis):
+                dis.append(o)
+        if len(dis) < 4:
+            continue
+        opts = [shape] + dis
+        rng.shuffle(opts)
+        if [i for i, o in enumerate(opts) if o == shape].__len__() != 1:
+            continue
+        seen.add(canon)
+        b = -2.3 + 0.1 * (n - 5) + (0.5 if with_mirror else 0.0)
+        inh, sl = keuze("Welke figuur is precies dezelfde als de bovenste (niet gedraaid, niet gespiegeld)?",
+                        [fig_blokken(o) for o in opts], opts.index(shape), fig_blokken(shape), True)
+        out.append(item(f"{prefix}-{len(out) + 1:04d}", "ruimtelijk", "identiek", 1.1, clamp(b + rng.gauss(0, 0.1)), 45, 15, False, inh, sl,
+                        "Precies dezelfde figuur; de andere zijn andere vormen" + (" of een spiegelbeeld." if with_mirror else "."), "identiek/1",
+                        {"blokken": n, "spiegel_afleider": with_mirror}, seed, {"methode": "regelcheck", "resultaat": "precies één exacte match"}))
+    return out

@@ -1,0 +1,689 @@
+{
+"bron": "AI-voorgesteld (sonnet), 23-12-2026, 5 afleiders handmatig vervangen (synoniem van juiste antwoord); daarna blind gevalideerd",
+"afleiders": {
+"S0": [
+"droog",
+"koud",
+"glad",
+"zacht"
+],
+"S1": [
+"zwaar",
+"luid",
+"breed",
+"diep"
+],
+"S2": [
+"verklaren",
+"verlaten",
+"verhuren",
+"verzamelen"
+],
+"S3": [
+"horen",
+"voelen",
+"ruiken",
+"luisteren"
+],
+"S4": [
+"last",
+"haast",
+"kans",
+"winst"
+],
+"S5": [
+"vraag",
+"straf",
+"beloning",
+"regel"
+],
+"S6": [
+"brug",
+"hoek",
+"kant",
+"kaart"
+],
+"S7": [
+"mager",
+"stevig",
+"slap",
+"zwak"
+],
+"S8": [
+"fris",
+"helder",
+"droog",
+"zuinig"
+],
+"S9": [
+"moe",
+"bereid",
+"stil",
+"vroeg"
+],
+"S10": [
+"beloning",
+"ontdekking",
+"afspraak",
+"uitvinding"
+],
+"S11": [
+"feest",
+"vriend",
+"kans",
+"afspraak"
+],
+"S12": [
+"zelden",
+"altijd",
+"vaak",
+"laat"
+],
+"S13": [
+"vol",
+"stil",
+"bleek",
+"rustig"
+],
+"S14": [
+"bleek",
+"droevig",
+"stoer",
+"stuurs"
+],
+"S15": [
+"recht",
+"luid",
+"nieuw",
+"kaal"
+],
+"S16": [
+"plank",
+"plas",
+"praal",
+"plicht"
+],
+"S17": [
+"trots",
+"eerlijk",
+"vrolijk",
+"lomp"
+],
+"S18": [
+"inhoud",
+"inbreng",
+"inkomen",
+"invloed"
+],
+"S19": [
+"afleiden",
+"afweren",
+"afwachten",
+"afdwingen"
+],
+"S20": [
+"prijzig",
+"plechtig",
+"pittig",
+"praktisch"
+],
+"S21": [
+"nauwkeurig",
+"nieuwsgierig",
+"nadrukkelijk",
+"nachtelijk"
+],
+"S22": [
+"voorkomen",
+"voorbereiden",
+"voorstellen",
+"voorleggen"
+],
+"S23": [
+"inkomen",
+"inleiding",
+"inbreuk",
+"inzet"
+],
+"S24": [
+"evacueren",
+"excuseren",
+"produceren",
+"verwerken"
+],
+"S25": [
+"onderhouden",
+"ondertekenen",
+"onderbreken",
+"ondervragen"
+],
+"S26": [
+"onbeholpen",
+"onstuitbaar",
+"onzichtbaar",
+"onverwacht"
+],
+"S27": [
+"achterhaald",
+"achterlijk",
+"achtergesteld",
+"achteraf"
+],
+"S28": [
+"bedroefd",
+"bevreesd",
+"beschaamd",
+"bescheiden"
+],
+"S29": [
+"schuchter",
+"schamper",
+"scheef",
+"schraal"
+],
+"S30": [
+"ijverig",
+"eerzuchtig",
+"ingetogen",
+"ijskoud"
+],
+"S31": [
+"bedaard",
+"bedreigen",
+"bedelen",
+"bedenken"
+],
+"S32": [
+"ontkennen",
+"ontdekken",
+"ontbijten",
+"ontlenen"
+],
+"S33": [
+"bedrukt",
+"bedeesd",
+"bedachtzaam",
+"bedrogen"
+],
+"S34": [
+"halfslachtig",
+"hardnekkig",
+"hartelijk",
+"hulpeloos"
+],
+"S35": [
+"nauwgezet",
+"nuttig",
+"naargeestig",
+"nadenkend"
+],
+"S36": [
+"verkwistend",
+"verleidelijk",
+"verstikkend",
+"verbijsterend"
+],
+"S37": [
+"onbeduidend",
+"onbevangen",
+"onbaatzuchtig",
+"onbesuisd"
+],
+"S38": [
+"verheugen",
+"verguizen",
+"verheffen",
+"verhelderen"
+],
+"S39": [
+"ongerust",
+"ongepast",
+"onrealistisch",
+"ongelukkig"
+],
+"S40": [
+"wegen",
+"wanhopen",
+"weigeren",
+"wuiven"
+],
+"S41": [
+"bedeesd",
+"bedrukt",
+"bedaard",
+"beleefd"
+],
+"S42": [
+"schaars",
+"schuw",
+"schuldig",
+"sierlijk"
+],
+"S43": [
+"wreed",
+"wantrouwig",
+"weemoedig",
+"wellevend"
+],
+"S44": [
+"bijzonder",
+"bijkans",
+"bijna",
+"beneden"
+],
+"S45": [
+"vergeetachtig",
+"verstandig",
+"vrijgevig",
+"verlegen"
+],
+"S46": [
+"deugdzaam",
+"dankbaar",
+"dapper",
+"doortastend"
+],
+"S47": [
+"gezwind",
+"gezeglijk",
+"gezellig",
+"gespannen"
+],
+"S48": [
+"dwalen",
+"dwingen",
+"dobberen",
+"draaien"
+],
+"S49": [
+"bits",
+"barmhartig",
+"bleu",
+"bedeesd"
+],
+"S50": [
+"schuldig",
+"schuw",
+"schaamteloos",
+"schrander"
+],
+"S51": [
+"onverbiddelijk",
+"onverstoorbaar",
+"onberispelijk",
+"onbaatzuchtig"
+],
+"S52": [
+"tergend",
+"tragisch",
+"teder",
+"taai"
+],
+"S53": [
+"krap",
+"karig",
+"kleurrijk",
+"kwetsbaar"
+],
+"S54": [
+"bestemd",
+"bekend",
+"bevestigd",
+"beperkt"
+],
+"S55": [
+"onthaald",
+"ontdaan",
+"ontkend",
+"ontspannen"
+],
+"S56": [
+"gedwongen",
+"geduldig",
+"gedrongen",
+"gedurfd"
+],
+"S57": [
+"wrokkig",
+"weldadig",
+"woest",
+"weemoedig"
+],
+"S58": [
+"nauwlettend",
+"nerveus",
+"nederig",
+"nijver"
+],
+"S59": [
+"uitspraak",
+"spreekwoord",
+"woordenschat",
+"bijnaam"
+],
+"S60": [
+"ernstig",
+"komisch",
+"bewonderend",
+"vleiend"
+],
+"S61": [
+"zachtaardig",
+"zorgeloos",
+"zuinig",
+"zeker"
+],
+"S62": [
+"verhandeling",
+"vaststelling",
+"bewering",
+"verklaring"
+],
+"S63": [
+"nameloos",
+"nutteloos",
+"nauwkeurig",
+"nederig"
+],
+"S64": [
+"bedeesd",
+"kwiek",
+"kuis",
+"koppig"
+],
+"S65": [
+"tweeledig",
+"tweevoudig",
+"tweespraak",
+"twijfelloos"
+],
+"S66": [
+"curieus",
+"consequent",
+"concreet",
+"calculerend"
+],
+"S67": [
+"tragisch",
+"terloops",
+"tamelijk",
+"teleurstellend"
+],
+"S68": [
+"bescheiden",
+"behoedzaam",
+"bevredigend",
+"bijzonder"
+],
+"S69": [
+"verbijsterd",
+"verontwaardigd",
+"verward",
+"verheugd"
+],
+"S70": [
+"onbetrouwbaar",
+"onovertroffen",
+"onophoudelijk",
+"onbevooroordeeld"
+],
+"S71": [
+"onbeantwoorde vraag",
+"vanzelfsprekende waarheid",
+"bewezen stelling",
+"logische gevolgtrekking"
+],
+"S72": [
+"serieus",
+"somber",
+"stoïcijns",
+"statig"
+],
+"A0": [
+"diep",
+"steil",
+"breed",
+"groot"
+],
+"A1": [
+"glimlachen",
+"schreeuwen",
+"zingen",
+"zuchten"
+],
+"A2": [
+"boven",
+"naast",
+"onder",
+"achter"
+],
+"A3": [
+"modern",
+"jong",
+"recent",
+"vers"
+],
+"A4": [
+"arriveren",
+"blijven",
+"terugkeren",
+"aanbellen"
+],
+"A5": [
+"avond",
+"ochtend",
+"middag",
+"schemering"
+],
+"A6": [
+"rijk",
+"zwaar",
+"gevuld",
+"kaal"
+],
+"A7": [
+"bestellen",
+"betalen",
+"ruilen",
+"huren"
+],
+"A8": [
+"roepen",
+"bedanken",
+"zeggen",
+"onderzoeken"
+],
+"A9": [
+"bitter",
+"scherp",
+"zout",
+"pittig"
+],
+"A10": [
+"stevig",
+"krachtig",
+"dapper",
+"hard"
+],
+"A11": [
+"grof",
+"scherp",
+"stroef",
+"ongelijk"
+],
+"A12": [
+"nabij",
+"naast",
+"vlakbij",
+"verlaten"
+],
+"A13": [
+"onbekend",
+"onverschillig",
+"verdacht",
+"gestraft"
+],
+"A14": [
+"bekrachtigen",
+"bewijzen",
+"betwijfelen",
+"vermoeden"
+],
+"A15": [
+"bekennen",
+"opgeven",
+"erkennen",
+"aanvaarden"
+],
+"A16": [
+"jeugd",
+"leven",
+"afkomst",
+"opvoeding"
+],
+"A17": [
+"gemeenschap",
+"helft",
+"kleinigheid",
+"meerwaarde"
+],
+"A18": [
+"bewonderen",
+"beoordelen",
+"verwaarlozen",
+"versterken"
+],
+"A19": [
+"verhogen",
+"opheffen",
+"bewonderen",
+"belonen"
+],
+"A20": [
+"nederigheid",
+"trots",
+"gulheid",
+"eerzucht"
+],
+"A21": [
+"verlegen",
+"timide",
+"bedeesd",
+"onverschillig"
+],
+"A22": [
+"vlijtig",
+"stipt",
+"driftig",
+"zorgzaam"
+],
+"A23": [
+"verborgen",
+"vertrouwelijk",
+"onbekend",
+"officieel"
+],
+"A24": [
+"hardnekkig",
+"terugkerend",
+"ernstig",
+"ongeneeslijk"
+],
+"A25": [
+"verminderen",
+"verhelderen",
+"verlichten",
+"versterken"
+],
+"A26": [
+"argwanend",
+"wantrouwend",
+"cynisch",
+"nuchter"
+],
+"A27": [
+"achteruitgang",
+"onrust",
+"tijdverlies",
+"vertraging"
+],
+"A28": [
+"inherent",
+"wezenlijk",
+"ingeboren",
+"oppervlakkig"
+],
+"A29": [
+"gesloten",
+"teruggetrokken",
+"verlegen",
+"zwijgzaam"
+],
+"A30": [
+"matigheid",
+"soberheid",
+"zelfbeheersing",
+"vroomheid"
+],
+"A31": [
+"mechanisch",
+"elektronisch",
+"lineair",
+"handmatig"
+],
+"A32": [
+"onherstelbaar",
+"onvermijdelijk",
+"onveranderlijk",
+"onbetwistbaar"
+],
+"A33": [
+"toespraak",
+"vertelling",
+"voordracht",
+"preek"
+],
+"A34": [
+"mini",
+"meso",
+"miniem",
+"nano"
+],
+"A35": [
+"streng",
+"behoudend",
+"gelovig",
+"dogmatisch"
+],
+"A36": [
+"simultaan",
+"parallel",
+"gelijktijdig",
+"gelijkmatig"
+],
+"A37": [
+"nuchter",
+"zakelijk",
+"alledaags",
+"droog"
+],
+"A38": [
+"lawaai",
+"wanklank",
+"tumult",
+"ruis"
+],
+"A39": [
+"explosief",
+"brandbaar",
+"vluchtig",
+"giftig"
+],
+"A40": [
+"mensenhater",
+"eenzaat",
+"cynicus",
+"kluizenaar"
+]
+}
+}

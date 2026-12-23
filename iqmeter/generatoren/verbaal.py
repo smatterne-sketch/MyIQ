@@ -12,20 +12,20 @@ import os
 import random
 
 from .common import clamp, item, keuze
-from .lexicon_nl import ANTONIEMEN, CATEGORIEEN, NIVEAU_B, RELATIES, SYNONIEMEN
+from . import lexicon_nl, lexicon_nl_2
 
 
-def _related(word):
+def _related(word, lex=lexicon_nl):
     rel = {word}
-    for a, b, _ in SYNONIEMEN + ANTONIEMEN:
+    for a, b, _ in lex.SYNONIEMEN + lex.ANTONIEMEN:
         if word in (a, b):
             rel |= {a, b}
     return rel
 
 
-def _word_pool():
+def _word_pool(lex=lexicon_nl):
     pool = {}
-    for a, b, lvl in SYNONIEMEN + ANTONIEMEN:
+    for a, b, lvl in lex.SYNONIEMEN + lex.ANTONIEMEN:
         for w in (a, b):
             pool.setdefault(w, lvl)
     return pool
@@ -49,13 +49,19 @@ def _load(name):
         return json.load(f)
 
 
-def verbaal(seed: int, prefix="G-VB", met_validatie=True):
+def verbaal2(seed: int, met_validatie=True):
+    """Tweede woordenlijst (v1.1), eigen afleiders- en validatiebestanden."""
+    return verbaal(seed, "G-VB2", met_validatie, lex=lexicon_nl_2, afl_file="verbaal2_afleiders.json", val_file="verbaal2_validatie.json")
+
+
+def verbaal(seed: int, prefix="G-VB", met_validatie=True, lex=lexicon_nl, afl_file="verbaal_afleiders.json", val_file="verbaal_validatie.json"):
     """Alle verbale vragen. Met met_validatie=True worden vragen die de tweede AI afkeurde weggelaten
     en krijgen de overige het validatieresultaat in hun bron."""
+    SYNONIEMEN, ANTONIEMEN, CATEGORIEEN, RELATIES, NIVEAU_B = lex.SYNONIEMEN, lex.ANTONIEMEN, lex.CATEGORIEEN, lex.RELATIES, lex.NIVEAU_B
     rng = random.Random(seed)
-    pool = _word_pool()
-    afleiders = _load("verbaal_afleiders.json").get("afleiders", {})
-    validatie = _load("verbaal_validatie.json") if met_validatie else {}
+    pool = _word_pool(lex)
+    afleiders = _load(afl_file).get("afleiders", {})
+    validatie = _load(val_file) if met_validatie else {}
     out = []
 
     counter = [0]
@@ -72,7 +78,7 @@ def verbaal(seed: int, prefix="G-VB", met_validatie=True):
                         {"methode": "tweede AI (onafhankelijke beoordeling)", "resultaat": "eenduidig", "opmerking": v.get("opmerking", "")} if v else None))
 
     for i, (w, syn, lvl) in enumerate(SYNONIEMEN):
-        avoid = _related(w) | _related(syn)
+        avoid = _related(w, lex) | _related(syn, lex)
         dis = [x for x in afleiders.get(f"S{i}", []) if x not in avoid][:4]
         if len(dis) < 4:
             dis += _pick_distractors(rng, pool, avoid | set(dis), lvl, 4 - len(dis))
