@@ -25,7 +25,12 @@ function fmtScore(sb) {
 function scoreHtml(sb, opts = {}) {
   if (!sb) return `<span class="muted">nog geen schatting</span>`;
   return `<span class="score ${opts.groot ? "groot" : ""}"><span class="score-mid">${sb.iq}</span>` + // INTERVAL-OK (volgende regel)
-    `<span class="score-int">95%-interval <b>${sb.onder}–${sb.boven}</b></span></span>`;
+    `<span class="score-int">95%-interval <b>${sb.onder}–${sb.boven}</b></span>` +
+    (opts.groot ? `<span class="score-meet">meetmarge ±${sb.meet_marge} · normering geschat (±${sb.normering_sd_iq} punten onzeker)</span>` : "") + `</span>`;
+}
+function fmtMeet(sb) { // alleen meetfout: voor vergelijken van je eigen weken
+  if (!sb) return "—";
+  return `${sb.iq} (meetmarge ${sb.meet_onder}–${sb.meet_boven})`; // INTERVAL-OK
 }
 function datum(iso) {
   const d = new Date(iso);
@@ -109,8 +114,8 @@ function eerlijkheidsblok() {
   return `<section class="kaart eerlijk"><h2>Wat dit getal wel en niet betekent</h2>
     <ul>
       <li><b>Een schatting, geen officieel getal.</b> Dit is geen officiële IQ-test: daarvoor is een normering op duizenden representatieve personen nodig.</li>
-      <li><b>Het interval telt meer dan het middelste getal.</b> Met 95% zekerheid ligt je waarde binnen de getoonde marge, <i>als</i> de aangenomen vraagmoeilijkheid klopt.</li>
-      <li><b>Moeilijkheid is geschat, niet gekalibreerd</b> op een normgroep. Het absolute niveau kan daardoor systematisch afwijken; je trend over weken is betrouwbaarder dan het exacte getal.</li>
+      <li><b>Het interval telt meer dan het middelste getal.</b> Het 95%-interval houdt rekening met de meetfout én met een realistische onzekerheid over de geschatte vraagmoeilijkheid. Die onzekerheid is zelf een onderbouwde aanname (zie Uitleg).</li>
+      <li><b>Moeilijkheid is geschat, niet gekalibreerd</b> op een normgroep. Daarom zijn er twee marges: het <b>95%-interval</b> bovenaan bevat ook de onzekerheid over waar de schaal precies ligt (±5 punten, 1 SD). De kleinere <b>meetmarge</b> geldt voor vergelijken van je eigen weken: een systematische afwijking valt daar weg. Je trend is dus betrouwbaarder dan het absolute getal.</li>
       <li><b>Geen diagnose.</b> Niet gebruiken voor beslissingen over gezondheid, school of werk.</li>
       <li>Gemeten wordt redeneren, taal, ruimtelijk inzicht, rekenen, werkgeheugen en snelheid — niet creativiteit, doorzetting of sociale intelligentie.</li>
     </ul><a href="#/uitleg">Meer uitleg over de berekening →</a></section>`;
@@ -142,7 +147,7 @@ async function toonDashboard() {
     <div class="acties" id="startActies"></div>
   </section>`;
   if (d.aantal_sessies <= 3) html += inloopUitleg();
-  html += `<section class="kaart"><h2>Verloop</h2>${grafiek(d.sessies)}<p class="legende-tekst"><span class="lg-punt"></span> weeksessie met 95%-interval · <span class="lg-open"></span> inloopfase · <span class="lg-lijn"></span> gewogen gemiddelde</p></section>`;
+  html += `<section class="kaart"><h2>Verloop</h2>${grafiek(d.sessies)}<p class="legende-tekst"><span class="lg-punt"></span> weeksessie met 95%-meetmarge · <span class="lg-open"></span> inloopfase · <span class="lg-lijn"></span> gewogen gemiddelde. De grafiek toont alleen de meetfout: zo zie je echte verandering tussen je eigen weken. Het absolute niveau is onzekerder (zie bovenaan).</p></section>`;
   html += domeinKaart(d.domeinprofiel, d.snelheid, "Domeinprofiel (alle weeksessies samen)");
   html += bankKaart(d.bank);
   html += eerlijkheidsblok();
@@ -183,8 +188,8 @@ function domeinKaart(dp, snelheid, titel) {
       <div class="dom-oordeel ${cmp && cmp.betekenisvol ? "sig" : ""}">${oordeel}</div></div>`;
   }
   const samen = dp.alle_binnen_meetfout
-    ? "De verschillen tussen domeinen vallen binnen de meetfout: daar mag je (nog) geen sterke of zwakke kant uit afleiden."
-    : "Minstens één domein wijkt meer af dan de meetfout. Domeinscores blijven wel minder betrouwbaar dan de totaalscore.";
+    ? "De verschillen tussen domeinen vallen binnen de onzekerheid (meetfout plus geschatte moeilijkheid per domein): daar mag je (nog) geen sterke of zwakke kant uit afleiden."
+    : "Minstens één domein wijkt meer af dan de onzekerheid. Domeinscores blijven wel minder betrouwbaar dan de totaalscore.";
   return `<section class="kaart"><h2>${titel}</h2><div class="dom-as"><span>${lo}</span><span>100</span><span>${hi}</span></div>${rows}
     <p class="klein muted">${samen} Domeinintervallen zijn breder omdat er per domein minder vragen zijn. Verwerkingssnelheid telt niet mee in je totaal.</p></section>`;
 }
@@ -193,7 +198,7 @@ function domeinKaart(dp, snelheid, titel) {
 function grafiek(sessies) {
   if (!sessies.length) return `<p class="muted">Nog geen weeksessies.</p>`;
   const W = 640, H = 260, L = 40, R = 12, T = 14, B = 30;
-  const vals = sessies.flatMap((s) => [s.score.onder, s.score.boven, s.lopend_gemiddelde.onder, s.lopend_gemiddelde.boven]); // INTERVAL-OK
+  const vals = sessies.flatMap((s) => [s.score.meet_onder, s.score.meet_boven, s.lopend_gemiddelde.meet_onder, s.lopend_gemiddelde.meet_boven]); // INTERVAL-OK
   let lo = Math.floor((Math.min(...vals) - 3) / 5) * 5, hi = Math.ceil((Math.max(...vals) + 3) / 5) * 5;
   const n = sessies.length;
   const x = (i) => L + (n === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (n - 1));
@@ -201,14 +206,14 @@ function grafiek(sessies) {
   let g = `<svg viewBox="0 0 ${W} ${H}" class="grafiek" role="img" aria-label="Verloop van de schattingen met 95%-intervallen">`;
   for (let v = lo; v <= hi; v += 5) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="raster"/><text x="${L - 6}" y="${y(v) + 4}" class="as" text-anchor="end">${v}</text>`;
   // band + lijn lopend gemiddelde
-  const band = sessies.map((s, i) => `${x(i)},${y(s.lopend_gemiddelde.boven)}`).concat(sessies.slice().reverse().map((s, j) => `${x(n - 1 - j)},${y(s.lopend_gemiddelde.onder)}`)); // INTERVAL-OK
+  const band = sessies.map((s, i) => `${x(i)},${y(s.lopend_gemiddelde.meet_boven)}`).concat(sessies.slice().reverse().map((s, j) => `${x(n - 1 - j)},${y(s.lopend_gemiddelde.meet_onder)}`)); // INTERVAL-OK
   if (n > 1) g += `<polygon points="${band.join(" ")}" class="band"/>`;
   g += `<polyline points="${sessies.map((s, i) => `${x(i)},${y(s.lopend_gemiddelde.iq)}`).join(" ")}" class="lijn"/>`; // INTERVAL-OK (band hierboven)
   sessies.forEach((s, i) => {
     const sc = s.score;
-    g += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(sc.onder)}" y2="${y(sc.boven)}" class="ibalk"/>`;
-    g += `<line x1="${x(i) - 6}" x2="${x(i) + 6}" y1="${y(sc.onder)}" y2="${y(sc.onder)}" class="ibalk"/><line x1="${x(i) - 6}" x2="${x(i) + 6}" y1="${y(sc.boven)}" y2="${y(sc.boven)}" class="ibalk"/>`;
-    g += `<circle cx="${x(i)}" cy="${y(sc.iq)}" r="6" class="${s.inloopfase ? "punt open" : "punt"}"><title>Sessie ${s.volgnummer}: ${fmtScore(sc)}</title></circle>`; // INTERVAL-OK
+    g += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(sc.meet_onder)}" y2="${y(sc.meet_boven)}" class="ibalk"/>`;
+    g += `<line x1="${x(i) - 6}" x2="${x(i) + 6}" y1="${y(sc.meet_onder)}" y2="${y(sc.meet_onder)}" class="ibalk"/><line x1="${x(i) - 6}" x2="${x(i) + 6}" y1="${y(sc.meet_boven)}" y2="${y(sc.meet_boven)}" class="ibalk"/>`;
+    g += `<circle cx="${x(i)}" cy="${y(sc.iq)}" r="6" class="${s.inloopfase ? "punt open" : "punt"}"><title>Sessie ${s.volgnummer}: ${fmtMeet(sc)}</title></circle>`; // INTERVAL-OK
     g += `<text x="${x(i)}" y="${H - 10}" class="as" text-anchor="middle">${s.volgnummer}${s.inloopfase ? "ᴵ" : ""}</text>`;
   });
   return g + "</svg>";
@@ -446,7 +451,7 @@ async function toonResultaat(sid) {
   const s = r.sessie, sc = s.score;
   let html = `<section class="kaart hoofd"><div class="label">${s.type === "oefening" ? "Oefensessie — telt niet mee" : `Weeksessie ${s.volgnummer ?? ""}`} · ${datum(s.start)}</div>
     ${scoreHtml(sc, { groot: true })}
-    <div class="sub">${r.aantal_juist} van ${r.antwoorden.length} vragen juist. Met 95% zekerheid ligt je waarde voor deze sessie tussen ${sc.onder} en ${sc.boven}, als de aangenomen vraagmoeilijkheid klopt.</div>`; // INTERVAL-OK
+    <div class="sub">${r.aantal_juist} van ${r.antwoorden.length} vragen juist. Het 95%-interval ${sc.onder}–${sc.boven} bevat meetfout plus onzekerheid over de normering; de meetmarge voor vergelijking met je andere weken is ${sc.meet_onder}–${sc.meet_boven}.</div>`; // INTERVAL-OK
   if (s.vlaggen.includes("plafond") || s.vlaggen.includes("bodem"))
     html += melding(`Je had alles ${s.vlaggen.includes("plafond") ? "juist" : "fout"}. De test kon je niveau daardoor niet goed bepalen: de schatting is begrensd en het interval is breed.`, "waarschuwing");
   if (STOP[s.stopreden]) html += melding(STOP[s.stopreden], "info");
@@ -499,7 +504,10 @@ function toonUitleg() {
   <h2>2. Adaptief testen (IRT)</h2>
   <p>Elke vraag heeft een moeilijkheid (b) en een onderscheidend vermogen (a). De kans op een juist antwoord volgt het 2PL-model, met bij meerkeuzevragen een vaste gokkans (1 gedeeld door het aantal opties). Na elk antwoord wordt je niveau opnieuw geschat en kiest de app de vraag die op dat niveau het meeste informatie geeft. Elke sessie heeft een vaste lengte en evenveel vragen per domein, zodat sessies vergelijkbaar blijven.</p>
   <h2>3. Waar komt de moeilijkheid vandaan?</h2>
-  <p>De moeilijkheid van de vragen is <b>geschat door de maker</b>, niet gemeten bij een normgroep. Daardoor kan het absolute niveau systematisch te hoog of te laag liggen. In simulaties met 0,5 SD fout op de moeilijkheid zakt de betrouwbaarheid van het interval merkbaar aan de uitersten. Zodra er genoeg antwoorddata is, kan de moeilijkheid herberekend worden.</p>
+  <p>De moeilijkheid van de vragen is <b>geschat</b> (door de maker, een AI of de regels van een generator), niet gemeten bij een normgroep. Onderzoek naar het voorspellen van vraagmoeilijkheid zonder testdata vindt correlaties van ongeveer 0,3 tot 0,8 met de echte moeilijkheid. MyIQ rekent die onzekerheid mee, op twee manieren:</p>
+  <ul><li><b>Per vraag</b> (de ene te zwaar, de andere te licht geschat): elke vraag telt met een ‘vervaagde’ kanscurve (verwachte responsfunctie, Mislevy e.a. 1994). Een onzekere vraag levert daardoor minder informatie en het interval wordt eerlijk breder. Deze fout middelt uit over vragen en weken.</li>
+  <li><b>Voor de hele schaal</b> (alle vragen samen te makkelijk of te moeilijk): dat verschuift je hele niveau en middelt niet uit, ook niet na veel weken. Daarom bevat het 95%-interval bovenaan een vaste extra onzekerheid van ±5 punten (1 SD). Voor je trend en weekvergelijking speelt die verschuiving geen rol.</li></ul>
+  <p>Echt kalibreren kan pas met antwoorden van honderden mensen per vraag. Met één of enkele gebruikers blijft het absolute niveau dus een geschatte bandbreedte.</p>
   <h2>4. Van sessies naar één gemiddelde</h2>
   <p>Je lopende resultaat is een precisie-gewogen gemiddelde: preciezere sessies wegen zwaarder. Oudere sessies wegen iets minder (ruimte voor echte verandering, ${i.drift_sd_per_jaar ?? 0.15} SD per jaar).</p>
   <h2>5. Oefeneffect en inloopfase</h2>

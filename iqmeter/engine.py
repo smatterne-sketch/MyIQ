@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .irt import ItemParams, Posterior, information
+from .irt import ItemParams, Posterior, information_item
 
 DOMAINS = ["vloeibaar", "verbaal", "ruimtelijk", "kwantitatief", "werkgeheugen", "snelheid"]
 DOMAIN_LABELS = {
@@ -100,7 +100,7 @@ def should_stop(n_answered: int, se_total: float, counts: dict[str, int], availa
 def select_item(candidates: list[ItemParams], theta: float) -> ItemParams | None:
     best, best_info = None, -1.0
     for it in candidates:
-        info = information(theta, it.a, it.b, it.c)
+        info = information_item(theta, it)
         if info > best_info:
             best, best_info = it, info
     return best

@@ -49,6 +49,6 @@ Gemeten in elke sessie (symbool-cijfercodering, tijdsdruk, open antwoord), maar 
 Enkel juist/fout per vraag; juiste antwoorden van bankvragen worden niet getoond. De client krijgt de sleutel nooit (ook niet tijdens de sessie). Bij procedurele vragen (checkpoint 3) kan uitleg wel.
 
 ## 8. Bekende beperkingen (eerlijk)
-- a/b-waarden zijn aannames (AI). Scenario C: bij 0,5 SD fout op b zakt de dekking naar 89–93%. Zie open beslissing "kalibratiemarge" in het verslag.
+- a/b-waarden zijn aannames (AI). Opgelost met verwachte responsfuncties + apart niveau-interval: zie `docs/kalibratie-onzekerheid.md` en `docs/simulatie-kalibratie.md`.
 - 30 handvragen = precies één sessie van 30 vragen (5 rondes) per profiel. Interval ±12–16 IQ-punten (scenario B).
 - Domeinscores per sessie hebben ±15–21 punten marge bij 6 vragen per domein; de ±9–11 uit de demo-data (spec 14) zijn pas haalbaar na meerdere weken (gecombineerd domeinprofiel).

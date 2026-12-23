@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import sqlite3
 import time
 from zoneinfo import ZoneInfo
@@ -21,6 +22,7 @@ from . import aggregate as agg
 from .bank import Question
 from .engine import DOMAIN_LABELS, DOMAINS, SPEED_DOMAIN, CatSession, StopRule, in_total, score_session
 from .irt import Z95, ItemParams, iq_interval
+from .onzekerheid import level_sd, voor_bron
 
 TZ = ZoneInfo("Europe/Brussels")
 GRACE_MS = 5000          # marge bovenop de tijdslimiet (laden/netwerk)
@@ -53,12 +55,21 @@ def iso_week(s: str) -> tuple[int, int]:
 
 
 def score_block(theta: float | None, se: float | None) -> dict | None:
-    """Een score bestaat in deze app ALLEEN samen met zijn 95%-interval."""
+    """Een score bestaat in deze app ALLEEN samen met zijn 95%-interval(len).
+
+    onder/boven = NIVEAU-interval: meetfout + onzekerheid over de normering
+    (vraagmoeilijkheid geschat, niet gekalibreerd; onzekerheid.LEVEL_SD).
+    meet_onder/meet_boven = enkel meetfout: voor trend en vergelijken van je eigen weken,
+    waar een systematische verschuiving wegvalt.
+    """
     if theta is None or se is None:
         return None
-    est, lo, hi = iq_interval(theta, se)
+    est, mlo, mhi = iq_interval(theta, se)
+    tot = math.sqrt(se * se + level_sd() ** 2)
+    _, lo, hi = iq_interval(theta, tot)
     return {"theta": round(theta, 4), "se": round(se, 4), "iq": est, "onder": lo, "boven": hi,
-            "marge": round(Z95 * se * 15, 1)}
+            "marge": round(Z95 * tot * 15, 1), "meet_onder": mlo, "meet_boven": mhi, "meet_marge": round(Z95 * se * 15, 1),
+            "normering_sd_iq": round(level_sd() * 15, 1)}
 
 
 # ------------------------------------------------------------------ vragen
@@ -75,18 +86,23 @@ def params_of(con, qids: list[str]) -> dict[str, ItemParams]:
     if not qids:
         return {}
     marks = ",".join("?" * len(qids))
-    rows = con.execute(f"SELECT id, domein, a, b, c FROM question WHERE id IN ({marks})", qids).fetchall()
-    return {r["id"]: ItemParams(r["id"], r["domein"], r["a"], r["b"], r["c"]) for r in rows}
+    rows = con.execute(f"SELECT id, domein, a, b, c, bron FROM question WHERE id IN ({marks})", qids).fetchall()
+    return {r["id"]: _ip(r) for r in rows}
+
+
+def _ip(r) -> ItemParams:
+    sb, sa = voor_bron(r["bron"])
+    return ItemParams(r["id"], r["domein"], r["a"], r["b"], r["c"], sb, sa)
 
 
 def unseen_by_domain(con, profiel_id: int) -> dict[str, list[ItemParams]]:
     rows = con.execute(
-        "SELECT id, domein, a, b, c FROM question q WHERE status = 'actief' AND NOT EXISTS"
+        "SELECT id, domein, a, b, c, bron FROM question q WHERE status = 'actief' AND NOT EXISTS"
         " (SELECT 1 FROM seen_question s WHERE s.profiel_id = ? AND s.vraag_id = q.id) ORDER BY id",
         (profiel_id,)).fetchall()
     out = {d: [] for d in DOMAINS}
     for r in rows:
-        out.setdefault(r["domein"], []).append(ItemParams(r["id"], r["domein"], r["a"], r["b"], r["c"]))
+        out.setdefault(r["domein"], []).append(_ip(r))
     return out
 
 

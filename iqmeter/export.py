@@ -8,9 +8,10 @@ import json
 from . import service as svc
 from .engine import DOMAIN_LABELS, DOMAINS
 
-DISCLAIMER = ("Dit is een persoonlijke schatting op basis van vragen waarvan de moeilijkheid door de maker is geschat, "
+DISCLAIMER = ("Dit is een persoonlijke schatting op basis van vragen waarvan de moeilijkheid is geschat, "
               "niet gekalibreerd op een normgroep. Het is geen officiële IQ-test en geen diagnose. "
-              "Het interval is belangrijker dan het middelste getal.")
+              "Het 95%-interval bevat meetfout plus onzekerheid over de normering; de meetmarge (alleen meetfout) "
+              "geldt voor vergelijken van eigen weken. Het interval is belangrijker dan het middelste getal.")
 
 
 def _all_sessions(con, pid):
@@ -43,7 +44,7 @@ def to_csv(con, pid: int) -> str:
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";")
     head = ["sessie_id", "datum", "type", "volgnummer", "inloopfase", "iq_schatting", "interval_onder_95", "interval_boven_95",
-            "theta", "se", "snelheid_iq", "snelheid_onder_95", "snelheid_boven_95", "aantal_vragen",
+            "meetmarge_onder_95", "meetmarge_boven_95", "theta", "se", "snelheid_iq", "snelheid_onder_95", "snelheid_boven_95", "aantal_vragen",
             "slaap_uren", "slaap_kwaliteit", "vermoeidheid", "stress", "storingen", "cafeine", "alcohol", "notities", "vlaggen"]
     for d in DOMAINS:
         head += [f"{d}_iq", f"{d}_onder_95", f"{d}_boven_95"]
@@ -52,7 +53,7 @@ def to_csv(con, pid: int) -> str:
         sm = svc.session_summary(con, s)
         sc, sp, ctx = sm["score"] or {}, sm["snelheid"] or {}, sm["context"] or {}
         row = [s["id"], s["start"], s["type"], s["volgnummer"] or "", int(bool(s["inloopfase"])), sc.get("iq"), sc.get("onder"), sc.get("boven"),
-               f"{s['theta']:.4f}", f"{s['se']:.4f}", sp.get("iq", ""), sp.get("onder", ""), sp.get("boven", ""), s["aantal_vragen"] or "",
+               sc.get("meet_onder"), sc.get("meet_boven"), f"{s['theta']:.4f}", f"{s['se']:.4f}", sp.get("iq", ""), sp.get("onder", ""), sp.get("boven", ""), s["aantal_vragen"] or "",
                ctx.get("slaap_uren", ""), ctx.get("slaap_kwaliteit", ""), ctx.get("vermoeidheid", ""), ctx.get("stress", ""),
                "" if "storingen" not in ctx else int(ctx["storingen"]), ctx.get("cafeine", ""), ctx.get("alcohol", ""), ctx.get("notities", ""),
                ",".join(sm["vlaggen"])]
@@ -65,7 +66,7 @@ def to_csv(con, pid: int) -> str:
 
 
 def _fmt(sb):
-    return "—" if not sb else f"{sb['iq']} (95%: {sb['onder']}–{sb['boven']})"
+    return "—" if not sb else f"{sb['iq']} (95%: {sb['onder']}–{sb['boven']}; meetmarge {sb['meet_onder']}–{sb['meet_boven']})"
 
 
 def to_markdown(con, pid: int) -> str:
