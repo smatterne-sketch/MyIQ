@@ -604,12 +604,24 @@ def result(con, sid: int) -> dict:
     for r in con.execute(
             "SELECT r.volgorde, r.vraag_id, r.correct, r.timeout, r.responstijd_ms, q.domein, q.type, q.status, q.bron FROM response r"
             " JOIN question q ON q.id = r.vraag_id WHERE r.sessie_id = ? AND r.beantwoord_op IS NOT NULL ORDER BY r.volgorde", (sid,)):
-        responses.append({
+        row = {
             "volgorde": r["volgorde"], "vraag_id": r["vraag_id"], "domein": DOMAIN_LABELS[r["domein"]], "type": r["type"],
             "correct": bool(r["correct"]), "timeout": bool(r["timeout"]), "responstijd_s": round((r["responstijd_ms"] or 0) / 1000, 1),
             "afgekeurd": r["status"] == "afgekeurd",
-            # Spec 6.4: juiste antwoorden van bankvragen worden NIET getoond (bank beschermen).
-        })
+        }
+        # Spec 6.4: juiste antwoorden van handgemaakte bankvragen worden NIET getoond (bank beschermen).
+        # Gegenereerde vragen zijn uniek en komen voor dit profiel nooit terug: uitleg mag.
+        if json.loads(r["bron"]).get("soort") == "generator":
+            q = load_question(con, r["vraag_id"])
+            inh = q.raw["inhoud"]
+            juist = q.raw["sleutel"]["juist"]
+            row["uitleg"] = q.raw.get("uitleg", "")
+            row["vraag"] = inh.get("vraag", "")
+            if inh["antwoordvorm"] == "keuze":
+                row["juist_antwoord"] = f"optie {'ABCDEFGH'[juist]}" if inh.get("opties_zijn_figuren") else inh["opties"][juist]
+            else:
+                row["juist_antwoord"] = str(juist)
+        responses.append(row)
     arow = con.execute("SELECT * FROM aggregate WHERE profiel_id = ?", (pid,)).fetchone()
     total = score_block(arow["gewogen_theta"], arow["gewogen_se"]) if arow else None
     return {

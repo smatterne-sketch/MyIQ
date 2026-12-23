@@ -131,3 +131,7 @@ th { font-size: .8rem; color: var(--muted); font-weight: 600; }
   .score.groot .score-mid { font-size: 2.8rem; }
   .antwoorden { columns: 1; }
 }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: .9rem; margin: 10px 0; }
+.filters select, .filters input { padding: 6px 8px; border: 1px solid #cfd3dc; border-radius: 8px; }
+.uitleg-vraag summary { cursor: pointer; color: var(--blauw); font-size: .8rem; display: inline; margin-left: 6px; }
+.antwoorden li { break-inside: avoid; margin-bottom: 4px; }

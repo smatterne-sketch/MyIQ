@@ -28,4 +28,7 @@ python3 tools/maak_handvragen.py                      # 30 handvragen + regelche
 
 ## Stand
 - Checkpoint 1 (prototype, 30 handvragen) en 2 (simulatie) klaar. Zie `docs/meetmodel.md`.
-- Volgende: checkpoint 3 (generatoren, ≥600 vragen), daarna deployment homeserver.
+- Ongekalibreerde moeilijkheid: ERF + apart niveau-interval. Zie `docs/kalibratie-onzekerheid.md`.
+- Checkpoint 3: vraagbank v1, 2262 vragen uit generatoren. Zie `docs/vraagbank-v1.md`.
+  Opnieuw bouwen: `python3 tools/bouw_vraagbank.py` (weigert bestaande vragen te wijzigen).
+- Volgende: vraagbank v1.1 (meer randvragen, tweede verbale woordenlijst), checkpoint 4 (echte weken), daarna deployment homeserver.

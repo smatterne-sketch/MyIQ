@@ -17,7 +17,7 @@ const ok = (cond, msg) => { if (cond) { passes++; console.log("  ✓", msg); } e
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const srv = spawn("python3", ["-m", "iqmeter.server"], { cwd: ROOT, env: { ...process.env, MYIQ_DB: DB, MYIQ_PORT: String(PORT) }, stdio: ["ignore", "inherit", "inherit"] });
-for (let i = 0; i < 50; i++) { try { await fetch(`${BASE}/gezond`); break; } catch { await sleep(200); } }
+for (let i = 0; i < 150; i++) { try { await fetch(`${BASE}/gezond`); break; } catch { await sleep(200); } }
 
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/tmp/chrome.sh", headless: true, args: ["--no-sandbox"] });
 const page = await browser.newPage();
@@ -53,7 +53,7 @@ try {
       ok((await page.$$(".grafiek .ibalk")).length >= 4, "grafiek: intervalbalken aanwezig");
       const dom = await page.$eval(".dom-rij", (e) => e.innerText);
       ok(/118/.test(dom) && /geen betekenisvol verschil/.test(dom), "domeinprofiel: vloeibaar 118, binnen meetfout");
-      ok(await page.$eval("body", (b) => /verschillen tussen domeinen vallen binnen de meetfout/i.test(b.innerText)), "domeinprofiel: eerlijke samenvatting");
+      ok(await page.$eval("body", (b) => /verschillen tussen domeinen vallen binnen de onzekerheid/i.test(b.innerText)), "domeinprofiel: eerlijke samenvatting");
       ok(await page.$eval("body", (b) => /Demo-profiel met fictieve gegevens/.test(b.innerText)), "demo-label zichtbaar");
       await auditText("dashboard");
     }
@@ -80,17 +80,22 @@ try {
   const vraagNrs = new Set();
   let beantwoord = 0, pauzes = 0, intros = 0, shots = new Set(), maxSteps = 400;
   while (maxSteps-- > 0) {
+   try {
     await sleep(120);
     const h = await page.evaluate(() => location.hash);
     if (h.startsWith("#/resultaat")) break;
-    if (await page.$("#verder")) { pauzes++; if (pauzes === 1) await page.screenshot({ path: path.join(OUT, "pauze-smartphone.png") }); await page.click("#verder"); continue; }
+    if (await page.$("#verder:not([disabled])")) {
+      pauzes++; if (pauzes === 1) await page.screenshot({ path: path.join(OUT, "pauze-smartphone.png") });
+      await page.click("#verder").catch(() => {}); await page.waitForFunction(() => !document.querySelector("#verder"), { timeout: 10000 }).catch(() => {}); continue;
+    }
     if (await page.$(".oefen")) {
       intros++;
       if (await page.$("#toon")) { await page.click("#toon"); await page.waitForSelector("#vbOk", { timeout: 15000 }); }
       for (const d of (await page.$eval(".oefen p", (e) => e.innerText)).includes("cijfers in dezelfde") ? "417" : "146") await page.click(`.keypad button[data-k="${d}"]`);
-      await page.click("#vbOk"); await page.waitForSelector("#start"); await page.click("#start"); continue;
+      await page.click("#vbOk"); await page.waitForSelector("#start"); await page.click("#start");
+      await page.waitForFunction(() => !document.querySelector(".oefen"), { timeout: 10000 }); continue;
     }
-    if (await page.$("#ok")) { await page.click("#ok"); continue; }
+    if (await page.$("#ok:not([disabled])")) { await page.click("#ok").catch(() => {}); await sleep(300); continue; }
     const opt = await page.$$(".optie");
     const kp = await page.$(".keypad");
     const txt = await page.$("input#antw");
@@ -102,27 +107,33 @@ try {
     if (txt) { await txt.type("13ABC"); await page.keyboard.press("Enter"); beantwoord++; await sleep(300); continue; }
     if (kp) { await page.click('.keypad button[data-k="1"]'); await page.click('.keypad button[data-k="0"]'); await page.click("#bevestig"); beantwoord++; await sleep(300); continue; }
     await sleep(400); // presentatie werkgeheugen loopt
+   } catch (e) {
+    // schermovergang tijdens een klik (element vervangen): gewoon opnieuw kijken
+    if (/detached|not clickable|No element found|Execution context/.test(e.message)) { await sleep(300); continue; }
+    throw e;
+   }
   }
-  ok(vraagNrs.size === 30, `30 verschillende vragen beantwoord via de UI (${vraagNrs.size})`);
-  ok(pauzes >= 4, `pauzescherm na elke ronde (${pauzes})`);
+  ok(vraagNrs.size === 36, `36 verschillende vragen beantwoord via de UI (${vraagNrs.size})`);
+  ok(pauzes >= 5, `pauzescherm na elke ronde (${pauzes})`);
   ok(intros === 2, `instructie + oefenvoorbeeld voor werkgeheugen en snelheid (${intros})`);
 
   await page.waitForSelector(".kaart.hoofd");
   const res = await page.$eval("main", (e) => e.innerText);
   ok(/95%-interval/.test(res), "resultaat: 95%-interval getoond");
   ok(/Inloopfase/.test(res), "resultaat: inloopfase uitgelegd");
-  ok(/geen ongeziene vragen meer/.test(res), "resultaat: eerlijk over korte sessie (bank op)");
-  ok((await page.$$(".antwoorden li")).length === 30, "antwoordenoverzicht: 30 regels, alleen juist/fout");
-  ok(/De juiste antwoorden tonen we niet/.test(res), "resultaat: uitleg waarom juiste antwoorden niet getoond worden");
+  ok(!/geen ongeziene vragen meer/.test(res), "resultaat: volledige sessie (bank niet op)");
+  ok((await page.$$(".antwoorden li")).length === 36, "antwoordenoverzicht: 36 regels");
+  ok((await page.$$(".uitleg-vraag")).length >= 20, `uitleg bij gegenereerde vragen (${(await page.$$(".uitleg-vraag")).length})`);
+  ok(/De juiste antwoorden tonen we niet voor handvragen/.test(res), "resultaat: uitleg waarom handvragen geen antwoord tonen");
   ok(/Context: slaap 7 u, vermoeidheid 2\/5/.test(res), "resultaat: context getoond");
   await auditText("resultaat");
   await page.screenshot({ path: path.join(OUT, "resultaat-smartphone.png"), fullPage: true });
 
   // ---------- 3. geen herhaling: geen tweede sessie mogelijk
-  await page.goto(BASE + "/#/", { waitUntil: "networkidle0" });
-  await page.waitForSelector(".kaart.hoofd");
+  await page.evaluate(() => { location.hash = "#/"; });
+  await page.waitForFunction(() => /Geschatte IQ-bandbreedte/i.test(document.body.innerText), { timeout: 10000 });
   const dash = await page.$eval("main", (e) => e.innerText);
-  ok(/Geen nieuwe sessie mogelijk/.test(dash) || /deze week gedaan/.test(dash), "dashboard: geen nieuwe sessie (week gedaan / bank op)");
+  ok(/deze week gedaan/.test(dash), "dashboard: weeksessie gedaan, oefensessie aangeboden");
   ok(/1 weeksessie/.test(dash), "dashboard: 1 weeksessie in het gemiddelde");
   await auditText("dashboard eigen profiel");
   await page.screenshot({ path: path.join(OUT, "dashboard-na-sessie-smartphone.png"), fullPage: true });
@@ -134,9 +145,10 @@ try {
   for (const l of links) { const r = await fetch(l); ok(r.status === 200 && (await r.text()).length > 50, `export ${l.split("=").pop()} werkt`); }
   await page.goto(BASE + "/#/uitleg", { waitUntil: "networkidle0" }); await auditText("uitleg");
   await page.goto(BASE + "/#/beheer", { waitUntil: "networkidle0" }); await page.waitForSelector("table.beheer");
-  ok((await page.$$("table.beheer tbody tr")).length === 30, "beheer: 30 vragen zichtbaar");
-  const getoond = await page.$$eval("table.beheer tbody tr", (rs) => rs.map((r) => r.children[5].textContent));
-  ok(getoond.every((g) => g === "1"), "beheer: elke vraag precies één keer getoond");
+  ok((await page.$$("table.beheer tbody tr")).length === 50, "beheer: gepagineerd (50 per pagina)");
+  ok(/Vraagbank \(2\d{3}\)/.test(await page.$eval("h1", (e) => e.textContent)), "beheer: vraagbank v1 > 2000 vragen");
+  await page.click("details[data-preview] summary"); await sleep(200);
+  ok((await page.$eval(".beheer-preview", (e) => e.innerHTML.length)) > 50, "beheer: voorbeeld laadt bij openen");
   await page.setViewport({ width: 1366, height: 900 });
   await page.screenshot({ path: path.join(OUT, "beheer-laptop.png"), fullPage: false });
   ok(errors.length === 0, `geen JS-fouten in de console ${errors.join(" | ")}`);

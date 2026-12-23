@@ -118,6 +118,18 @@ def connect(path: str) -> sqlite3.Connection:
 def sync_questions(con: sqlite3.Connection, questions) -> int:
     """Vragen uit JSON in de database zetten. Status/statistieken in de DB blijven behouden."""
     n = 0
+    con.execute("BEGIN")
+    try:
+        n = _sync(con, questions)
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+    return n
+
+
+def _sync(con, questions) -> int:
+    n = 0
     for q in questions:
         r = q.raw
         row = con.execute("SELECT versie, status FROM question WHERE id = ?", (q.id,)).fetchone()
