@@ -29,6 +29,7 @@ h1 { font-size: 1.4rem; margin: 0 0 12px; } h2 { font-size: 1.1rem; margin: 18px
 .score-mid { font-size: 1.6rem; font-weight: 700; }
 .score-int { font-size: .95rem; color: var(--tekst); }
 .score.groot .score-mid { font-size: 3.4rem; line-height: 1.1; color: var(--accent); }
+.score-meet { font-size: .8rem; color: var(--muted); margin-top: 6px; }
 .score.groot .score-int { font-size: 1.15rem; background: #fff4dc; border-radius: 999px; padding: 4px 14px; margin-top: 4px; }
 .acties { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-top: 14px; }
 form .acties, .sessie .acties { justify-content: flex-start; }

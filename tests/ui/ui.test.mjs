@@ -47,7 +47,7 @@ try {
     const t = await page.$eval(".kaart.hoofd", (e) => e.innerText);
     if (naam === "smartphone") {
       console.log("Demo-dashboard");
-      ok(/114/.test(t) && /109–119/.test(t), "demo: gewogen schatting 114, interval 109–119");
+      ok(/114/.test(t) && /103–125/.test(t) && /meetmarge ±5/.test(t), "demo: 114, 95%-interval 103–125, meetmarge ±5");
       ok(/4 weeksessies/.test(t) && /stabiel binnen de meetfout/.test(t), "demo: 4 sessies, trend stabiel binnen de meetfout");
       ok((await page.$$(".grafiek circle.punt")).length === 4 && (await page.$$(".grafiek circle.punt.open")).length === 3, "grafiek: 4 punten, 3 als inloopfase");
       ok((await page.$$(".grafiek .ibalk")).length >= 4, "grafiek: intervalbalken aanwezig");

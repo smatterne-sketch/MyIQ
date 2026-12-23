@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from .engine import DOMAINS
 from .irt import ItemParams
+from .onzekerheid import voor_bron
 
 COUNTDOWN_MS = 3000   # "Let op... 3, 2, 1" voor een reeks begint
 
@@ -35,7 +36,8 @@ class Question:
 
     @property
     def params(self) -> ItemParams:
-        return ItemParams(self.id, self.domain, float(self.raw["a"]), float(self.raw["b"]), self.guess)
+        sb, sa = voor_bron(self.raw.get("bron"))
+        return ItemParams(self.id, self.domain, float(self.raw["a"]), float(self.raw["b"]), self.guess, sb, sa)
 
     def presentation_ms(self) -> int:
         """Duur van aftellen + tonen van de reeks (werkgeheugen); telt niet als antwoordtijd."""

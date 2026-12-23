@@ -31,6 +31,56 @@ class ItemParams:
     a: float
     b: float
     c: float = 0.0
+    sd_b: float = 0.0      # onzekerheid over b (aanname, zie onzekerheid.py)
+    sd_loga: float = 0.0   # onzekerheid over log(a)
+
+
+# Gauss-Hermite-knopen voor N(0,1): 5 voor b, 3 voor log(a)
+_GH5 = [(-2.856970, 0.011257), (-1.355626, 0.222076), (0.0, 0.533333), (1.355626, 0.222076), (2.856970, 0.011257)]
+_GH3 = [(-1.732051, 0.166667), (0.0, 0.666667), (1.732051, 0.166667)]
+
+
+def p_item(theta: float, it: "ItemParams") -> float:
+    """Verwachte responsfunctie (ERF; Lewis 1985, Mislevy, Wingersky & Sheehan 1994):
+    P(juist | theta) gemiddeld over de onzekerheid van a en b. Zonder onzekerheid = gewone ICC."""
+    if it.sd_b <= 0 and it.sd_loga <= 0:
+        return p_correct(theta, it.a, it.b, it.c)
+    nodes_b = _GH5 if it.sd_b > 0 else [(0.0, 1.0)]
+    nodes_a = _GH3 if it.sd_loga > 0 else [(0.0, 1.0)]
+    tot = 0.0
+    for za, wa in nodes_a:
+        a = it.a * math.exp(it.sd_loga * za)
+        for zb, wb in nodes_b:
+            tot += wa * wb * p_correct(theta, a, it.b + it.sd_b * zb, it.c)
+    return tot
+
+
+_sel_cache: dict[tuple, float] = {}
+
+
+def effective_a(it: "ItemParams") -> float:
+    """Effectieve discriminatie van de ERF: onzekerheid over b maakt de curve vlakker.
+    Benadering logistisch*normaal (MacKay, 1992): a / sqrt(1 + pi*a²*sd_b²/8),
+    gemiddeld over 3 knopen voor log(a)."""
+    key = (it.a, it.sd_b, it.sd_loga)
+    v = _sel_cache.get(key)
+    if v is None:
+        nodes_a = _GH3 if it.sd_loga > 0 else [(0.0, 1.0)]
+        v = 0.0
+        for za, wa in nodes_a:
+            a = it.a * math.exp(it.sd_loga * za)
+            v += wa * a / math.sqrt(1.0 + math.pi * a * a * it.sd_b * it.sd_b / 8.0)
+        _sel_cache[key] = v
+    return v
+
+
+def information_item(theta: float, it: "ItemParams") -> float:
+    """Fisher-informatie voor de vraagkeuze; bij onzekere parameters op basis van de
+    (benaderde) ERF. Onzekere vragen 'verdienen' zo minder informatie, wat het
+    kapitaliseren op overschatte discriminatie dempt (van der Linden & Glas, 2000)."""
+    if it.sd_b <= 0 and it.sd_loga <= 0:
+        return information(theta, it.a, it.b, it.c)
+    return information(theta, effective_a(it), it.b, it.c)
 
 
 def p_correct(theta: float, a: float, b: float, c: float = 0.0) -> float:
@@ -56,13 +106,13 @@ def information(theta: float, a: float, b: float, c: float = 0.0) -> float:
 _loglik_cache: dict[tuple, tuple[list[float], list[float]]] = {}
 
 
-def _loglik_vectors(a: float, b: float, c: float) -> tuple[list[float], list[float]]:
-    key = (a, b, c)
+def _loglik_vectors(it: ItemParams) -> tuple[list[float], list[float]]:
+    key = (it.a, it.b, it.c, it.sd_b, it.sd_loga)
     v = _loglik_cache.get(key)
     if v is None:
         lp, lq = [], []
         for t in GRID:
-            p = min(max(p_correct(t, a, b, c), 1e-12), 1 - 1e-12)
+            p = min(max(p_item(t, it), 1e-12), 1 - 1e-12)
             lp.append(math.log(p))
             lq.append(math.log(1.0 - p))
         v = (lp, lq)
@@ -83,7 +133,7 @@ class Posterior:
         self.logpost = [-(t - prior_mean) ** 2 * inv for t in GRID]
 
     def update(self, item: ItemParams, correct: bool) -> None:
-        lp, lq = _loglik_vectors(item.a, item.b, item.c)
+        lp, lq = _loglik_vectors(item)
         vec = lp if correct else lq
         lpst = self.logpost
         for i in range(len(lpst)):

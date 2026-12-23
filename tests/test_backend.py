@@ -95,6 +95,26 @@ class TestIRT(unittest.TestCase):
         self.assertEqual(iq_interval(0.92, 0.28), (114, 106, 122))
 
 
+class TestKalibratieOnzekerheid(unittest.TestCase):
+    def test_erf_flattens_and_reduces_information(self):
+        from iqmeter.irt import information_item, p_item
+        sure = ItemParams("x", "vloeibaar", 1.5, 0.0)
+        unsure = ItemParams("x", "vloeibaar", 1.5, 0.0, 0.0, 0.7, 0.3)
+        self.assertAlmostEqual(p_item(0.0, unsure), 0.5, places=6)
+        self.assertLess(p_item(1.0, unsure), p_item(1.0, sure))
+        self.assertGreater(p_item(-1.0, unsure), p_item(-1.0, sure))
+        self.assertLess(information_item(0.0, unsure), information_item(0.0, sure))
+
+    def test_bank_items_carry_uncertainty(self):
+        q = load_items(HAND)[0]
+        self.assertEqual((q.params.sd_b, q.params.sd_loga), (0.70, 0.30))
+
+    def test_level_interval_never_narrower_than_measurement(self):
+        sb = svc.score_block(0.5, 0.05)
+        self.assertLessEqual(sb["onder"], sb["meet_onder"]) ; self.assertGreaterEqual(sb["boven"], sb["meet_boven"])
+        self.assertGreaterEqual(sb["marge"], 1.96 * 0.33 * 15 - 0.1)  # vloer: normering blijft onzeker
+
+
 class TestBank(unittest.TestCase):
     def test_hand_bank_valid(self):
         qs = load_items(HAND)
@@ -308,11 +328,14 @@ class TestDemo(unittest.TestCase):
         con = fresh_con()
         pid = demo.seed_demo(con)
         d = svc.dashboard(con, pid)
-        got = [(s["score"]["iq"], s["score"]["onder"], s["score"]["boven"], s["inloopfase"]) for s in d["sessies"]]
+        got = [(s["score"]["iq"], s["score"]["meet_onder"], s["score"]["meet_boven"], s["inloopfase"]) for s in d["sessies"]]
         self.assertEqual(got, [(112, 103, 121, True), (115, 106, 124, True), (114, 106, 123, True), (114, 106, 122, False)])
         t = d["totaal"]
         self.assertTrue(113 <= t["iq"] <= 115, t)
-        self.assertLess(t["boven"] - t["onder"], min(s["score"]["boven"] - s["score"]["onder"] for s in d["sessies"]))
+        self.assertLess(t["meet_boven"] - t["meet_onder"], min(s["score"]["meet_boven"] - s["score"]["meet_onder"] for s in d["sessies"]))
+        self.assertEqual((t["meet_onder"], t["meet_boven"]), (109, 119))
+        # niveau-interval bevat ook de normeringsonzekerheid: altijd breder
+        self.assertEqual((t["onder"], t["boven"]), (103, 125))
         self.assertEqual(d["trend"]["reden"], "stabiel_binnen_meetfout")
         doms = d["domeinprofiel"]["domeinen"]
         self.assertEqual(doms["vloeibaar"]["score"]["iq"], 118)

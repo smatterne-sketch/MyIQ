@@ -127,6 +127,12 @@ def running(points: list[SessionPoint]) -> list[tuple[float, float]]:
 
 
 def domain_difference(theta_d: float, se_d: float, theta_tot: float, se_tot: float) -> tuple[bool, float]:
-    """Is het verschil domein vs. totaal groter dan de meetfout (95%)?"""
+    """Is het verschil domein vs. totaal groter dan de onzekerheid (95%)?
+
+    Naast de meetfout telt ook een mogelijke systematische misplaatsing van de
+    vraagmoeilijkheid van dat domein mee (zelfde grootte als LEVEL_SD): zonder
+    kalibratie weten we niet of de verbale vragen als groep even zwaar geschat zijn
+    als de ruimtelijke."""
+    from .onzekerheid import level_sd
     diff = theta_d - theta_tot
-    return abs(diff) > Z95 * math.sqrt(se_d ** 2 + se_tot ** 2), diff
+    return abs(diff) > Z95 * math.sqrt(se_d ** 2 + se_tot ** 2 + level_sd() ** 2), diff
