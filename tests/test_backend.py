@@ -28,9 +28,11 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 HAND = os.path.join(ROOT, "data", "vragen", "handvragen.json")
 
 
-def fresh_con(with_bank=True):
+def fresh_con(with_bank=True, hand_only=False):
     con = db.connect(":memory:")
-    if with_bank:
+    if hand_only:
+        db.sync_questions(con, load_items(HAND))
+    elif with_bank:
         load_bank(con)
     return con
 
@@ -93,6 +95,59 @@ class TestIRT(unittest.TestCase):
         self.assertEqual(iq_interval(1.0, 0.30), (115, 106, 124))
         self.assertEqual(iq_interval(0.95, 0.29), (114, 106, 123))
         self.assertEqual(iq_interval(0.92, 0.28), (114, 106, 122))
+
+
+class TestVraagbankV1(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import glob
+        cls.items = []
+        for path in sorted(glob.glob(os.path.join(ROOT, "data", "vragen", "gen-*.json"))):
+            cls.items += [q.raw for q in load_items(path)]
+
+    def test_size_and_distribution(self):
+        per = {}
+        for q in self.items:
+            per[q["domein"]] = per.get(q["domein"], 0) + 1
+        self.assertGreaterEqual(sum(per.values()), 600)
+        self.assertTrue(all(per.get(d, 0) >= 250 for d in DOMAINS), per)
+        for d in DOMAINS:
+            bs = [q["b"] for q in self.items if q["domein"] == d]
+            self.assertLess(min(bs), -1.0, d)
+            self.assertGreater(max(bs), 1.4, d)
+
+    def test_ids_unique_and_generator_source(self):
+        ids = [q["id"] for q in self.items]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all(q["bron"]["soort"] == "generator" and q["bron"].get("validatie") for q in self.items))
+
+    def test_number_series_unambiguous(self):
+        from iqmeter.generatoren.reeksen import unambiguous
+        for q in self.items:
+            if q["type"] == "getallenreeks":
+                terms = [int(x) for x in q["inhoud"]["vraag"].split("?")[1].replace("…", "").split(",") if x.strip()]
+                self.assertTrue(unambiguous(terms, int(q["sleutel"]["juist"])), q["id"])
+
+    def test_spatial_exactly_one_correct(self):
+        from iqmeter.generatoren.common import norm, rotations
+        for q in self.items:
+            if q["type"] == "rotatie":
+                shape = norm([tuple(c) for c in q["inhoud"]["figuur"]["blokken"]])
+                hits = [i for i, o in enumerate(q["inhoud"]["opties"]) if norm([tuple(c) for c in o["blokken"]]) in rotations(shape)]
+                self.assertEqual(hits, [q["sleutel"]["juist"]], q["id"])
+
+    def test_verbal_all_validated(self):
+        val = json.load(open(os.path.join(ROOT, "data", "bronnen", "verbaal_validatie.json"), encoding="utf-8"))
+        for q in self.items:
+            if q["domein"] == "verbaal":
+                self.assertTrue(val[q["id"]]["ok"], q["id"])
+        self.assertFalse(any(q["id"] == "G-VB-0072" for q in self.items))  # afgekeurd: 'pertinent' (Vlaams anders)
+
+    def test_options_distinct(self):
+        for q in self.items:
+            if q["inhoud"]["antwoordvorm"] == "keuze":
+                opts = [json.dumps(o, sort_keys=True) for o in q["inhoud"]["opties"]]
+                self.assertEqual(len(opts), len(set(opts)), q["id"])
 
 
 class TestKalibratieOnzekerheid(unittest.TestCase):
@@ -209,7 +264,23 @@ class TestServiceFlow(unittest.TestCase):
         self.con = fresh_con()
         self.pid = svc.create_profile(self.con, "Test", 1979)["id"]
 
+    def test_full_bank_session(self):
+        rng = random.Random(4)
+        s = svc.start_session(self.con, self.pid, "week")
+        shown = play(self.con, s["sessie_id"], rng)
+        self.assertEqual(len(shown), 36)
+        res = svc.result(self.con, s["sessie_id"])
+        self.assertEqual({d: v["aantal"] for d, v in res["domeinen"]["domeinen"].items()}, {d: 6 for d in DOMAINS})
+        self.assertNotIn("bank_uitgeput", res["sessie"]["vlaggen"])
+        for a in res["antwoorden"]:
+            if a["vraag_id"].startswith("G-"):
+                self.assertIn("juist_antwoord", a)   # gegenereerd: uitleg mag
+            else:
+                self.assertNotIn("juist_antwoord", a)  # handvraag: nooit het antwoord
+
     def test_session_covers_domains_and_never_repeats(self):
+        self.con = fresh_con(hand_only=True)
+        self.pid = svc.create_profile(self.con, "Test", 1979)["id"]
         rng = random.Random(1)
         s = svc.start_session(self.con, self.pid, "week", {"slaap_uren": 7, "vermoeidheid": 2})
         shown = play(self.con, s["sessie_id"], rng)

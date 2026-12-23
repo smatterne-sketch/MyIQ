@@ -166,7 +166,7 @@ async function toonDashboard() {
 function bankKaart(b) {
   const rows = Object.entries(b.ongezien_per_domein).map(([k, v]) => `<span class="chip">${DOMEIN_KORT[k]}: ${v}</span>`).join(" ");
   return `<details class="kaart klein"><summary>Vraagbank voor dit profiel: ${b.ongezien_totaal} ongeziene vragen</summary>
-    <p>${rows}</p><p class="muted klein">Prototype: 30 handgemaakte vragen (genoeg voor één sessie). Generatoren voor een grotere bank volgen in checkpoint 3.</p></details>`;
+    <p>${rows}</p><p class="muted klein">Vraagbank v1: 30 handgemaakte vragen plus gegenereerde vragen (elk automatisch gecontroleerd op één juist antwoord; verbale vragen blind nagekeken door een tweede AI). Met 6 vragen per domein per week is de kleinste voorraad (verbaal) goed voor ongeveer ${Math.floor(Math.min(...Object.values(b.ongezien_per_domein)) / 6)} weken.</p></details>`;
 }
 
 // Domeinen: horizontale intervalbalken op een IQ-as
@@ -463,8 +463,8 @@ async function toonResultaat(sid) {
   else html += `<p class="muted klein">Context: ${contextTekst(s.context)}. Context wordt enkel getoond en verandert de score niet.</p>`;
   html += domeinKaart(r.domeinen, null, "Per domein (deze sessie)");
   html += `<section class="kaart"><h2>Antwoordenoverzicht</h2>
-    <p class="klein muted">Je ziet per vraag alleen juist/fout. De juiste antwoorden tonen we niet: deze vragen zitten nog in de bank en zouden anders hun waarde verliezen (beslissing spec 6.4).</p>
-    <ol class="antwoorden">${r.antwoorden.map((a) => `<li class="${a.correct ? "ok" : "nok"}"><span>${a.correct ? "✓" : "✗"}</span> ${esc(a.domein)} <span class="muted">· ${a.responstijd_s} s${a.timeout ? " · tijd op" : ""}${a.afgekeurd ? " · afgekeurd" : ""}</span></li>`).join("")}</ol></section>`;
+    <p class="klein muted">Bij gegenereerde vragen zie je het juiste antwoord en de uitleg: die vragen zijn uniek en komen nooit terug. Bij handgemaakte vragen tonen we alleen juist/fout, zodat de vraagbank haar waarde houdt (spec 6.4). <span class="muted">De juiste antwoorden tonen we niet voor handvragen.</span></p>
+    <ol class="antwoorden">${r.antwoorden.map((a) => `<li class="${a.correct ? "ok" : "nok"}"><span>${a.correct ? "✓" : "✗"}</span> ${esc(a.domein)} <span class="muted">· ${a.responstijd_s} s${a.timeout ? " · tijd op" : ""}${a.afgekeurd ? " · afgekeurd" : ""}</span>${a.uitleg ? `<details class="uitleg-vraag"><summary>uitleg</summary>${a.vraag ? `<div class="klein">${esc(a.vraag)}</div>` : ""}<div class="klein">Juist: <b>${esc(a.juist_antwoord)}</b>. ${esc(a.uitleg)}</div></details>` : ""}</li>`).join("")}</ol></section>`;
   $app().innerHTML = html;
 }
 
@@ -581,18 +581,45 @@ async function toonInstellingen(nieuw) {
 }
 
 // ---------------------------------------------------------------- beheer
+const beheerState = { domein: "", status: "", bron: "", pagina: 0, zoek: "" };
 async function toonBeheer() {
   const r = await api("GET", "/api/beheer/vragen");
-  const rows = r.vragen.map((q) => `<tr class="st-${q.status}"><td><b>${esc(q.id)}</b><br><span class="klein muted">${esc(q.type)}</span></td>
+  const f = beheerState;
+  const gefilterd = r.vragen.filter((q) => (!f.domein || q.domein === f.domein) && (!f.status || q.status === f.status) &&
+    (!f.bron || q.bron.soort === f.bron) && (!f.zoek || q.id.toLowerCase().includes(f.zoek.toLowerCase()) || (q.vraag || "").toLowerCase().includes(f.zoek.toLowerCase())));
+  const PER = 50, n = gefilterd.length, pag = Math.min(f.pagina, Math.max(0, Math.ceil(n / PER) - 1));
+  const zicht = gefilterd.slice(pag * PER, pag * PER + PER);
+  const tel = {};
+  for (const q of r.vragen) { const k = `${q.domein}|${q.status}`; tel[k] = (tel[k] || 0) + 1; }
+  const telRij = Object.keys(DOMEIN_KORT).map((d) => `<span class="chip">${DOMEIN_KORT[d]}: ${tel[`${d}|actief`] || 0} actief${tel[`${d}|afgekeurd`] ? `, ${tel[`${d}|afgekeurd`]} afgekeurd` : ""}</span>`).join(" ");
+  const rows = zicht.map((q) => `<tr class="st-${q.status}"><td><b>${esc(q.id)}</b><br><span class="klein muted">${esc(q.type)}</span></td>
     <td>${DOMEIN_KORT[q.domein]}${q.taalgebonden ? " <span class='tag'>taal</span>" : ""}</td><td>${q.a.toFixed(2)}</td><td>${q.b.toFixed(2)}</td><td>${q.c ? q.c.toFixed(2) : "0"}</td>
     <td>${q.getoond}</td><td>${q.p_waarde ?? "—"}</td>
     <td><select data-id="${esc(q.id)}">${["actief", "gepauzeerd", "afgekeurd"].map((s) => `<option ${q.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
-    <td><details><summary>bekijk</summary><div class="beheer-preview">${vraagInhoud({ inhoud: q.inhoud })}${q.inhoud.opties ? `<ol type="A">${q.inhoud.opties.map((o, i) => `<li class="${i === q.sleutel.juist ? "juist" : ""}">${q.inhoud.opties_zijn_figuren ? Figuren.optieSvg(o) : esc(o)}</li>`).join("")}</ol>` : `<p>Antwoord: <b>${esc(q.sleutel.juist)}</b></p>`}
-      ${q.inhoud.presentatie ? `<p>Reeks: ${q.inhoud.presentatie.reeks.map(esc).join(" ")}</p>` : ""}<p class="klein">${esc(q.uitleg || "")}</p><p class="klein muted">Bron: ${esc(q.bron.soort)} — ${esc(q.bron.maker || "")}</p></div></details></td></tr>`).join("");
+    <td><details data-preview="${esc(q.id)}"><summary>bekijk</summary><div class="beheer-preview"></div></details></td></tr>`).join("");
+  const sel = (naam, opts) => `<select data-filter="${naam}"><option value="">alle</option>${opts.map(([v, t]) => `<option value="${v}" ${f[naam] === v ? "selected" : ""}>${t}</option>`).join("")}</select>`;
   $app().innerHTML = `<section class="kaart"><h1>Vraagbank (${r.vragen.length})</h1>
     ${melding("Alleen voor de eigenaar: hier zijn de juiste antwoorden zichtbaar. Doe dit niet vlak voor een eigen sessie. a- en b-waarden zijn aannames, niet gekalibreerd.", "waarschuwing")}
+    <p>${telRij}</p>
     <p class="klein muted">Afkeuren = de vraag telt niet meer mee; sessies waarin ze voorkwam worden gemarkeerd en herberekend. Pauzeren = niet meer kiezen, bestaande scores blijven.</p>
+    <div class="filters">Domein ${sel("domein", Object.entries(DOMEIN_KORT))} Status ${sel("status", [["actief", "actief"], ["gepauzeerd", "gepauzeerd"], ["afgekeurd", "afgekeurd"]])}
+      Bron ${sel("bron", [["handmatig", "handmatig"], ["generator", "generator"]])} <input id="zoek" placeholder="zoek id of tekst" value="${esc(f.zoek)}"></div>
+    <p class="klein muted">${n} vragen · pagina ${pag + 1} van ${Math.max(1, Math.ceil(n / PER))}
+      <button class="knop klein licht" id="vorige" ${pag === 0 ? "disabled" : ""}>‹</button> <button class="knop klein licht" id="volgende" ${(pag + 1) * PER >= n ? "disabled" : ""}>›</button></p>
     <div class="tabelwrap"><table class="beheer"><thead><tr><th>ID</th><th>Domein</th><th>a</th><th>b</th><th>c</th><th>getoond</th><th>p juist</th><th>status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  const byId = Object.fromEntries(r.vragen.map((q) => [q.id, q]));
+  document.querySelectorAll("details[data-preview]").forEach((d) => d.addEventListener("toggle", () => {
+    const box = d.querySelector(".beheer-preview");
+    if (!d.open || box.innerHTML) return;
+    const q = byId[d.dataset.preview];
+    box.innerHTML = `${vraagInhoud({ inhoud: q.inhoud })}${q.inhoud.opties ? `<ol type="A">${q.inhoud.opties.map((o, i) => `<li class="${i === q.sleutel.juist ? "juist" : ""}">${q.inhoud.opties_zijn_figuren ? Figuren.optieSvg(o) : esc(o)}</li>`).join("")}</ol>` : `<p>Antwoord: <b>${esc(q.sleutel.juist)}</b></p>`}
+      ${q.inhoud.presentatie ? `<p>Reeks: ${q.inhoud.presentatie.reeks.map(esc).join(" ")}</p>` : ""}<p class="klein">${esc(q.uitleg || "")}</p>
+      <p class="klein muted">Bron: ${esc(q.bron.soort)}${q.bron.generator ? ` — ${esc(q.bron.generator)}` : ""}${q.bron.validatie ? ` · validatie: ${esc(q.bron.validatie.methode)}` : ""}</p>`;
+  }));
+  document.querySelectorAll("select[data-filter]").forEach((s) => s.onchange = () => { f[s.dataset.filter] = s.value; f.pagina = 0; toonBeheer(); });
+  document.getElementById("zoek").onchange = (e) => { f.zoek = e.target.value.trim(); f.pagina = 0; toonBeheer(); };
+  document.getElementById("vorige").onclick = () => { f.pagina = pag - 1; toonBeheer(); };
+  document.getElementById("volgende").onclick = () => { f.pagina = pag + 1; toonBeheer(); };
   document.querySelectorAll("select[data-id]").forEach((s) => s.onchange = async () => {
     const res = await api("POST", `/api/beheer/vraag/${s.dataset.id}/status`, { status: s.value });
     if (res.herberekende_sessies.length) alert(`${res.herberekende_sessies.length} sessie(s) herberekend.`);
