@@ -1,0 +1,2042 @@
+{
+ "versie": 1,
+ "beschrijving": "30 handvragen checkpoint 1 (origineel, moeilijkheid = aanname, niet gekalibreerd)",
+ "vragen": [
+  {
+   "id": "H-VL-01",
+   "domein": "vloeibaar",
+   "type": "matrix",
+   "a": 1.3,
+   "b": -1.6,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 25,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welk vak hoort op de plaats van het vraagteken?",
+    "opties": [
+     {
+      "vormen": [
+       {
+        "v": "driehoek",
+        "vul": "zwart",
+        "n": 2,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "vierkant",
+        "vul": "zwart",
+        "n": 3,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "driehoek",
+        "vul": "zwart",
+        "n": 3,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "driehoek",
+        "vul": "zwart",
+        "n": 4,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "cirkel",
+        "vul": "zwart",
+        "n": 3,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "driehoek",
+        "vul": "wit",
+        "n": 3,
+        "rot": 0
+       }
+      ]
+     }
+    ],
+    "opties_zijn_figuren": true,
+    "figuur": {
+     "soort": "matrix",
+     "cellen": [
+      {
+       "vormen": [
+        {
+         "v": "cirkel",
+         "vul": "zwart",
+         "n": 1,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "cirkel",
+         "vul": "zwart",
+         "n": 2,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "cirkel",
+         "vul": "zwart",
+         "n": 3,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "vierkant",
+         "vul": "zwart",
+         "n": 1,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "vierkant",
+         "vul": "zwart",
+         "n": 2,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "vierkant",
+         "vul": "zwart",
+         "n": 3,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "driehoek",
+         "vul": "zwart",
+         "n": 1,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "driehoek",
+         "vul": "zwart",
+         "n": 2,
+         "rot": 0
+        }
+       ]
+      },
+      null
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": 2
+   },
+   "uitleg": "Per rij dezelfde vorm, per kolom 1-2-3 stuks: 3 zwarte driehoeken."
+  },
+  {
+   "id": "H-VL-02",
+   "domein": "vloeibaar",
+   "type": "letterreeks",
+   "a": 1.2,
+   "b": -0.9,
+   "tijdslimiet_s": 60,
+   "geschatte_tijd_s": 20,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welke letter volgt? B, E, H, K, …",
+    "opties": [
+     "M",
+     "O",
+     "L",
+     "N",
+     "P",
+     "Q"
+    ],
+    "opties_zijn_figuren": false
+   },
+   "sleutel": {
+    "juist": 3
+   },
+   "uitleg": "Telkens 3 posities verder in het alfabet: B2 E5 H8 K11 → N14."
+  },
+  {
+   "id": "H-VL-03",
+   "domein": "vloeibaar",
+   "type": "getallenreeks",
+   "a": 1.4,
+   "b": -0.2,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 30,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Welk getal volgt? 2, 5, 11, 23, 47, …"
+   },
+   "sleutel": {
+    "juist": "95"
+   },
+   "uitleg": "Elk getal = vorige × 2 + 1 → 47 × 2 + 1 = 95."
+  },
+  {
+   "id": "H-VL-04",
+   "domein": "vloeibaar",
+   "type": "matrix",
+   "a": 1.5,
+   "b": 0.5,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 40,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welk vak hoort op de plaats van het vraagteken?",
+    "opties": [
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "zwart",
+        "n": 1,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "wit",
+        "n": 1,
+        "rot": 180
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "wit",
+        "n": 1,
+        "rot": 90
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "grijs",
+        "n": 1,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "wit",
+        "n": 1,
+        "rot": 0
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "wit",
+        "n": 1,
+        "rot": 270
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "grijs",
+        "n": 1,
+        "rot": 180
+       }
+      ]
+     },
+     {
+      "vormen": [
+       {
+        "v": "pijl",
+        "vul": "zwart",
+        "n": 1,
+        "rot": 270
+       }
+      ]
+     }
+    ],
+    "opties_zijn_figuren": true,
+    "figuur": {
+     "soort": "matrix",
+     "cellen": [
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "zwart",
+         "n": 1,
+         "rot": 0
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "grijs",
+         "n": 1,
+         "rot": 90
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "wit",
+         "n": 1,
+         "rot": 180
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "zwart",
+         "n": 1,
+         "rot": 90
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "grijs",
+         "n": 1,
+         "rot": 180
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "wit",
+         "n": 1,
+         "rot": 270
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "zwart",
+         "n": 1,
+         "rot": 180
+        }
+       ]
+      },
+      {
+       "vormen": [
+        {
+         "v": "pijl",
+         "vul": "grijs",
+         "n": 1,
+         "rot": 270
+        }
+       ]
+      },
+      null
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": 4
+   },
+   "uitleg": "Per kolom vaste kleur (zwart-grijs-wit); per stap naar rechts draait de pijl 90° rechtsom. Rij 3 start op 180° → 360° = omhoog, wit."
+  },
+  {
+   "id": "H-VL-05",
+   "domein": "vloeibaar",
+   "type": "getallenreeks",
+   "a": 1.3,
+   "b": 1.6,
+   "tijdslimiet_s": 120,
+   "geschatte_tijd_s": 60,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Welk getal volgt? 2, 30, 6, 26, 18, 22, 54, …"
+   },
+   "sleutel": {
+    "juist": "18"
+   },
+   "uitleg": "Twee reeksen door elkaar: 2, 6, 18, 54 (× 3) en 30, 26, 22, 18 (− 4). Volgende is van de tweede reeks: 18."
+  },
+  {
+   "id": "H-VB-01",
+   "domein": "verbaal",
+   "type": "synoniem",
+   "a": 1.1,
+   "b": -1.8,
+   "tijdslimiet_s": 45,
+   "geschatte_tijd_s": 10,
+   "taalgebonden": true,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welk woord betekent ongeveer hetzelfde als ‘snel’?",
+    "opties": [
+     "traag",
+     "vlug",
+     "plots",
+     "luid",
+     "licht"
+    ],
+    "opties_zijn_figuren": false
+   },
+   "sleutel": {
+    "juist": 1
+   },
+   "uitleg": "Snel = vlug."
+  },
+  {
+   "id": "H-VB-02",
+   "domein": "verbaal",
+   "type": "analogie",
+   "a": 1.2,
+   "b": -0.8,
+   "tijdslimiet_s": 45,
+   "geschatte_tijd_s": 15,
+   "taalgebonden": true,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Vogel staat tot nest als bij staat tot …",
+    "opties": [
+     "honing",
+     "bloem",
+     "korf",
+     "angel",
+     "zwerm"
+    ],
+    "opties_zijn_figuren": false
+   },
+   "sleutel": {
+    "juist": 2
+   },
+   "uitleg": "Woonplaats van het dier: vogel → nest, bij → korf."
+  },
+  {
+   "id": "H-VB-03",
+   "domein": "verbaal",
+   "type": "hoort_er_niet_bij",
+   "a": 1.2,
+   "b": -0.1,
+   "tijdslimiet_s": 45,
+   "geschatte_tijd_s": 15,
+   "taalgebonden": true,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welk woord hoort er niet bij?",
+    "opties": [
+     "eik",
+     "beuk",
+     "varen",
+     "wilg",
+     "den"
+    ],
+    "opties_zijn_figuren": false
+   },
+   "sleutel": {
+    "juist": 2
+   },
+   "uitleg": "Eik, beuk, wilg en den zijn bomen; een varen is geen boom."
+  },
+  {
+   "id": "H-VB-04",
+   "domein": "verbaal",
+   "type": "antoniem",
+   "a": 1.4,
+   "b": 0.5,
+   "tijdslimiet_s": 45,
+   "geschatte_tijd_s": 15,
+   "taalgebonden": true,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Wat is het tegengestelde van ‘schaars’?",
+    "opties": [
+     "zeldzaam",
+     "karig",
+     "gering",
+     "overvloedig",
+     "spaarzaam"
+    ],
+    "opties_zijn_figuren": false
+   },
+   "sleutel": {
+    "juist": 3
+   },
+   "uitleg": "Schaars = weinig voorhanden; tegengestelde = overvloedig. Zeldzaam/karig/gering zijn synoniemen."
+  },
+  {
+   "id": "H-VB-05",
+   "domein": "verbaal",
+   "type": "woordenschat",
+   "a": 1.3,
+   "b": 1.6,
+   "tijdslimiet_s": 45,
+   "geschatte_tijd_s": 15,
+   "taalgebonden": true,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Wat betekent ‘apodictisch’?",
+    "opties": [
+     "voorzichtig, met voorbehoud",
+     "achteraf beredeneerd",
+     "stellig, zonder tegenspraak te dulden",
+     "afkomstig uit de oudheid",
+     "niet te bewijzen"
+    ],
+    "opties_zijn_figuren": false
+   },
+   "sleutel": {
+    "juist": 2
+   },
+   "uitleg": "Apodictisch = onweerlegbaar stellig geformuleerd."
+  },
+  {
+   "id": "H-RU-01",
+   "domein": "ruimtelijk",
+   "type": "rotatie",
+   "a": 1.2,
+   "b": -1.6,
+   "tijdslimiet_s": 60,
+   "geschatte_tijd_s": 15,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welke figuur is dezelfde vorm als de bovenste, alleen gedraaid?",
+    "opties": [
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    "opties_zijn_figuren": true,
+    "figuur": {
+     "soort": "blokken",
+     "blokken": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": 2
+   },
+   "uitleg": "L-vorm 90° rechtsom gedraaid."
+  },
+  {
+   "id": "H-RU-02",
+   "domein": "ruimtelijk",
+   "type": "rotatie",
+   "a": 1.4,
+   "b": -0.4,
+   "tijdslimiet_s": 60,
+   "geschatte_tijd_s": 25,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welke figuur is dezelfde vorm als de bovenste, alleen gedraaid (niet gespiegeld)?",
+    "opties": [
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    ],
+    "opties_zijn_figuren": true,
+    "figuur": {
+     "soort": "blokken",
+     "blokken": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": 3
+   },
+   "uitleg": "F-vorm 180° gedraaid; de andere zijn spiegelbeelden of een andere vorm."
+  },
+  {
+   "id": "H-RU-03",
+   "domein": "ruimtelijk",
+   "type": "spiegeling",
+   "a": 1.2,
+   "b": 0.4,
+   "tijdslimiet_s": 60,
+   "geschatte_tijd_s": 30,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Een klok zonder cijfers hangt achter je. In de spiegel lijken de wijzers 3:40 aan te geven. Hoe laat is het echt?",
+    "opties": [
+     "9:20",
+     "8:40",
+     "3:20",
+     "8:20",
+     "9:40"
+    ],
+    "opties_zijn_figuren": false
+   },
+   "sleutel": {
+    "juist": 3
+   },
+   "uitleg": "Spiegeling links-rechts: hoek wordt 360° − hoek. 3:40 → 12:00 − 3:40 = 8:20."
+  },
+  {
+   "id": "H-RU-04",
+   "domein": "ruimtelijk",
+   "type": "rotatie",
+   "a": 1.5,
+   "b": 0.9,
+   "tijdslimiet_s": 75,
+   "geschatte_tijd_s": 40,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Welke figuur is dezelfde vorm als de bovenste, alleen gedraaid (niet gespiegeld)?",
+    "opties": [
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    ],
+    "opties_zijn_figuren": true,
+    "figuur": {
+     "soort": "blokken",
+     "blokken": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": 2
+   },
+   "uitleg": "Juist = 270° rechtsom (= 90° linksom); alle andere opties zijn spiegelbeelden."
+  },
+  {
+   "id": "H-RU-05",
+   "domein": "ruimtelijk",
+   "type": "rotatie_spiegeling",
+   "a": 1.4,
+   "b": 1.6,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 50,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "keuze",
+    "vraag": "Draai de bovenste figuur 90° rechtsom en spiegel ze daarna links-rechts. Welke figuur krijg je?",
+    "opties": [
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     {
+      "soort": "blokken",
+      "blokken": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    ],
+    "opties_zijn_figuren": true,
+    "figuur": {
+     "soort": "blokken",
+     "blokken": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": 2
+   },
+   "uitleg": "Twee bewerkingen na elkaar; de afleiders zijn telkens één van beide of een andere combinatie."
+  },
+  {
+   "id": "H-KW-01",
+   "domein": "kwantitatief",
+   "type": "redeneren",
+   "a": 1.1,
+   "b": -1.7,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 40,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Een brood kost € 2,50. Hoeveel euro kosten 4 broden?"
+   },
+   "sleutel": {
+    "juist": "10"
+   },
+   "uitleg": "4 × 2,50 = 10."
+  },
+  {
+   "id": "H-KW-02",
+   "domein": "kwantitatief",
+   "type": "redeneren",
+   "a": 1.3,
+   "b": -0.7,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 40,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Een trui van € 80 krijgt 25% korting. Hoeveel euro betaal je?"
+   },
+   "sleutel": {
+    "juist": "60"
+   },
+   "uitleg": "25% van 80 = 20; 80 − 20 = 60."
+  },
+  {
+   "id": "H-KW-03",
+   "domein": "kwantitatief",
+   "type": "redeneren",
+   "a": 1.4,
+   "b": 0.1,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 40,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "3 schilders verven een hek in 4 uur. Hoeveel uur doen 2 schilders erover, aan hetzelfde tempo?"
+   },
+   "sleutel": {
+    "juist": "6"
+   },
+   "uitleg": "3 × 4 = 12 schildersuren; 12 / 2 = 6."
+  },
+  {
+   "id": "H-KW-04",
+   "domein": "kwantitatief",
+   "type": "redeneren",
+   "a": 1.3,
+   "b": 0.9,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 40,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Je gooit twee gewone dobbelstenen. Bij hoeveel van de 36 mogelijke uitkomsten is de som precies 8?"
+   },
+   "sleutel": {
+    "juist": "5"
+   },
+   "uitleg": "2+6, 3+5, 4+4, 5+3, 6+2 = 5."
+  },
+  {
+   "id": "H-KW-05",
+   "domein": "kwantitatief",
+   "type": "redeneren",
+   "a": 1.4,
+   "b": 1.6,
+   "tijdslimiet_s": 90,
+   "geschatte_tijd_s": 40,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Je rijdt 60 km aan 30 km/u en daarna 60 km aan 90 km/u. Wat is je gemiddelde snelheid over de hele rit, in km/u?"
+   },
+   "sleutel": {
+    "juist": "45"
+   },
+   "uitleg": "120 km in 2 u + 40 min = 8/3 u → 45 km/u (niet 60)."
+  },
+  {
+   "id": "H-WG-01",
+   "domein": "werkgeheugen",
+   "type": "reeks_vooruit",
+   "a": 1.2,
+   "b": -1.8,
+   "tijdslimiet_s": 30,
+   "geschatte_tijd_s": 20,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Onthoud de cijfers en typ ze daarna in dezelfde volgorde.",
+    "presentatie": {
+     "reeks": [
+      "5",
+      "8",
+      "2",
+      "9"
+     ],
+     "ms_per_teken": 1000,
+     "pauze_ms": 250
+    }
+   },
+   "sleutel": {
+    "juist": "5829"
+   },
+   "uitleg": "Reeks 5 8 2 9 → 5829."
+  },
+  {
+   "id": "H-WG-02",
+   "domein": "werkgeheugen",
+   "type": "reeks_vooruit",
+   "a": 1.3,
+   "b": -0.9,
+   "tijdslimiet_s": 30,
+   "geschatte_tijd_s": 20,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Onthoud de cijfers en typ ze daarna in dezelfde volgorde.",
+    "presentatie": {
+     "reeks": [
+      "3",
+      "9",
+      "1",
+      "7",
+      "4",
+      "6"
+     ],
+     "ms_per_teken": 1000,
+     "pauze_ms": 250
+    }
+   },
+   "sleutel": {
+    "juist": "391746"
+   },
+   "uitleg": "Reeks 3 9 1 7 4 6 → 391746."
+  },
+  {
+   "id": "H-WG-03",
+   "domein": "werkgeheugen",
+   "type": "reeks_achteruit",
+   "a": 1.3,
+   "b": -0.2,
+   "tijdslimiet_s": 30,
+   "geschatte_tijd_s": 20,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Onthoud de cijfers en typ ze daarna in OMGEKEERDE volgorde.",
+    "presentatie": {
+     "reeks": [
+      "7",
+      "2",
+      "8",
+      "5"
+     ],
+     "ms_per_teken": 1000,
+     "pauze_ms": 250
+    }
+   },
+   "sleutel": {
+    "juist": "5827"
+   },
+   "uitleg": "Reeks 7 2 8 5 → 5827."
+  },
+  {
+   "id": "H-WG-04",
+   "domein": "werkgeheugen",
+   "type": "reeks_achteruit",
+   "a": 1.4,
+   "b": 0.7,
+   "tijdslimiet_s": 30,
+   "geschatte_tijd_s": 20,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Onthoud de cijfers en typ ze daarna in OMGEKEERDE volgorde.",
+    "presentatie": {
+     "reeks": [
+      "4",
+      "1",
+      "9",
+      "6",
+      "3"
+     ],
+     "ms_per_teken": 1000,
+     "pauze_ms": 250
+    }
+   },
+   "sleutel": {
+    "juist": "36914"
+   },
+   "uitleg": "Reeks 4 1 9 6 3 → 36914."
+  },
+  {
+   "id": "H-WG-05",
+   "domein": "werkgeheugen",
+   "type": "reeks_sorteren",
+   "a": 1.3,
+   "b": 1.5,
+   "tijdslimiet_s": 30,
+   "geschatte_tijd_s": 20,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "tekst",
+    "vraag": "Onthoud de tekens. Typ daarna eerst de cijfers van klein naar groot, dan de letters in alfabetische volgorde.",
+    "presentatie": {
+     "reeks": [
+      "K",
+      "3",
+      "B",
+      "7",
+      "F",
+      "1"
+     ],
+     "ms_per_teken": 1000,
+     "pauze_ms": 250
+    }
+   },
+   "sleutel": {
+    "juist": "137BFK"
+   },
+   "uitleg": "Reeks K 3 B 7 F 1 → 137BFK."
+  },
+  {
+   "id": "H-SN-01",
+   "domein": "snelheid",
+   "type": "symbool_codering",
+   "a": 1.2,
+   "b": -1.6,
+   "tijdslimiet_s": 12,
+   "geschatte_tijd_s": 12,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Zet zo snel mogelijk elk symbool om naar zijn cijfer volgens de legende bovenaan.",
+    "figuur": {
+     "soort": "codering",
+     "legende": [
+      {
+       "v": "cirkel",
+       "cijfer": "1"
+      },
+      {
+       "v": "driehoek",
+       "cijfer": "2"
+      },
+      {
+       "v": "vierkant",
+       "cijfer": "3"
+      },
+      {
+       "v": "ster",
+       "cijfer": "4"
+      },
+      {
+       "v": "ruit",
+       "cijfer": "5"
+      },
+      {
+       "v": "kruis",
+       "cijfer": "6"
+      }
+     ],
+     "reeks": [
+      "ster",
+      "cirkel",
+      "ruit",
+      "vierkant"
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": "4153"
+   },
+   "uitleg": "4 symbolen in 12 s → 4153."
+  },
+  {
+   "id": "H-SN-02",
+   "domein": "snelheid",
+   "type": "symbool_codering",
+   "a": 1.2,
+   "b": -0.8,
+   "tijdslimiet_s": 11,
+   "geschatte_tijd_s": 11,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Zet zo snel mogelijk elk symbool om naar zijn cijfer volgens de legende bovenaan.",
+    "figuur": {
+     "soort": "codering",
+     "legende": [
+      {
+       "v": "cirkel",
+       "cijfer": "1"
+      },
+      {
+       "v": "driehoek",
+       "cijfer": "2"
+      },
+      {
+       "v": "vierkant",
+       "cijfer": "3"
+      },
+      {
+       "v": "ster",
+       "cijfer": "4"
+      },
+      {
+       "v": "ruit",
+       "cijfer": "5"
+      },
+      {
+       "v": "kruis",
+       "cijfer": "6"
+      }
+     ],
+     "reeks": [
+      "kruis",
+      "driehoek",
+      "ster",
+      "cirkel",
+      "ruit"
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": "62415"
+   },
+   "uitleg": "5 symbolen in 11 s → 62415."
+  },
+  {
+   "id": "H-SN-03",
+   "domein": "snelheid",
+   "type": "symbool_codering",
+   "a": 1.2,
+   "b": 0.0,
+   "tijdslimiet_s": 11,
+   "geschatte_tijd_s": 11,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Zet zo snel mogelijk elk symbool om naar zijn cijfer volgens de legende bovenaan.",
+    "figuur": {
+     "soort": "codering",
+     "legende": [
+      {
+       "v": "cirkel",
+       "cijfer": "1"
+      },
+      {
+       "v": "driehoek",
+       "cijfer": "2"
+      },
+      {
+       "v": "vierkant",
+       "cijfer": "3"
+      },
+      {
+       "v": "ster",
+       "cijfer": "4"
+      },
+      {
+       "v": "ruit",
+       "cijfer": "5"
+      },
+      {
+       "v": "kruis",
+       "cijfer": "6"
+      }
+     ],
+     "reeks": [
+      "vierkant",
+      "ruit",
+      "kruis",
+      "cirkel",
+      "driehoek",
+      "ster"
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": "356124"
+   },
+   "uitleg": "6 symbolen in 11 s → 356124."
+  },
+  {
+   "id": "H-SN-04",
+   "domein": "snelheid",
+   "type": "symbool_codering",
+   "a": 1.2,
+   "b": 0.8,
+   "tijdslimiet_s": 11,
+   "geschatte_tijd_s": 11,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Zet zo snel mogelijk elk symbool om naar zijn cijfer volgens de legende bovenaan.",
+    "figuur": {
+     "soort": "codering",
+     "legende": [
+      {
+       "v": "cirkel",
+       "cijfer": "1"
+      },
+      {
+       "v": "driehoek",
+       "cijfer": "2"
+      },
+      {
+       "v": "vierkant",
+       "cijfer": "3"
+      },
+      {
+       "v": "ster",
+       "cijfer": "4"
+      },
+      {
+       "v": "ruit",
+       "cijfer": "5"
+      },
+      {
+       "v": "kruis",
+       "cijfer": "6"
+      }
+     ],
+     "reeks": [
+      "driehoek",
+      "ster",
+      "vierkant",
+      "kruis",
+      "ruit",
+      "cirkel",
+      "vierkant"
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": "2436513"
+   },
+   "uitleg": "7 symbolen in 11 s → 2436513."
+  },
+  {
+   "id": "H-SN-05",
+   "domein": "snelheid",
+   "type": "symbool_codering",
+   "a": 1.2,
+   "b": 1.5,
+   "tijdslimiet_s": 11,
+   "geschatte_tijd_s": 11,
+   "taalgebonden": false,
+   "bron": {
+    "soort": "handmatig",
+    "maker": "Craft Agent (AI), handontworpen",
+    "datum": "2026-12-23"
+   },
+   "versie": 1,
+   "status": "actief",
+   "inhoud": {
+    "antwoordvorm": "getal",
+    "vraag": "Zet zo snel mogelijk elk symbool om naar zijn cijfer volgens de legende bovenaan.",
+    "figuur": {
+     "soort": "codering",
+     "legende": [
+      {
+       "v": "cirkel",
+       "cijfer": "1"
+      },
+      {
+       "v": "driehoek",
+       "cijfer": "2"
+      },
+      {
+       "v": "vierkant",
+       "cijfer": "3"
+      },
+      {
+       "v": "ster",
+       "cijfer": "4"
+      },
+      {
+       "v": "ruit",
+       "cijfer": "5"
+      },
+      {
+       "v": "kruis",
+       "cijfer": "6"
+      }
+     ],
+     "reeks": [
+      "ruit",
+      "kruis",
+      "cirkel",
+      "ster",
+      "driehoek",
+      "vierkant",
+      "kruis",
+      "ster"
+     ]
+    }
+   },
+   "sleutel": {
+    "juist": "56142364"
+   },
+   "uitleg": "8 symbolen in 11 s → 56142364."
+  }
+ ]
+}
