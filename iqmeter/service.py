@@ -116,17 +116,28 @@ def get_profile(con, pid: int) -> sqlite3.Row:
 
 def profile_dict(row) -> dict:
     d = dict(row)
+    d.pop("eigenaar_login", None)   # login niet naar de browser sturen
     d["is_demo"] = bool(d["is_demo"])
     year = dt.datetime.now(TZ).year
     d["leeftijd_waarschuwing"] = bool(d["geboortejaar"]) and (year - int(d["geboortejaar"])) < 16
     return d
 
 
-def list_profiles(con) -> list[dict]:
-    return [profile_dict(r) for r in con.execute("SELECT * FROM profile ORDER BY is_demo, id")]
+def list_profiles(con, login: str | None = None) -> list[dict]:
+    """Alle profielen (lokaal) of alleen die van deze login + het demo-profiel."""
+    if login is None:
+        rows = con.execute("SELECT * FROM profile ORDER BY is_demo, id")
+    else:
+        rows = con.execute("SELECT * FROM profile WHERE is_demo = 1 OR lower(eigenaar_login) = ? ORDER BY is_demo, id", (login,))
+    return [profile_dict(r) for r in rows]
 
 
-def create_profile(con, naam: str, geboortejaar: int | None, is_demo: bool = False) -> dict:
+def claim_orphans(con, login: str) -> int:
+    """Profielen van vóór de logins (eigenaar_login leeg) toewijzen aan de eigenaar van de app."""
+    return con.execute("UPDATE profile SET eigenaar_login = ? WHERE eigenaar_login IS NULL AND is_demo = 0", (login,)).rowcount
+
+
+def create_profile(con, naam: str, geboortejaar: int | None, is_demo: bool = False, eigenaar_login: str | None = None) -> dict:
     naam = (naam or "").strip()
     if not naam or len(naam) > 60:
         raise AppError("Geef een naam (max. 60 tekens).")
@@ -134,8 +145,8 @@ def create_profile(con, naam: str, geboortejaar: int | None, is_demo: bool = Fal
         geboortejaar = int(geboortejaar)
         if not 1900 <= geboortejaar <= dt.datetime.now(TZ).year:
             raise AppError("Ongeldig geboortejaar.")
-    cur = con.execute("INSERT INTO profile (naam, geboortejaar, aangemaakt, is_demo) VALUES (?,?,?,?)",
-                      (naam, geboortejaar, now_iso(), int(is_demo)))
+    cur = con.execute("INSERT INTO profile (naam, geboortejaar, aangemaakt, is_demo, eigenaar_login) VALUES (?,?,?,?,?)",
+                      (naam, geboortejaar, now_iso(), int(is_demo), eigenaar_login))
     return profile_dict(get_profile(con, cur.lastrowid))
 
 

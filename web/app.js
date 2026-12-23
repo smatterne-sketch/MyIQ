@@ -51,8 +51,10 @@ async function laadProfielen() {
   state.profielen = r.profielen;
   const bewaard = Number(localStorage.getItem("myiq.profiel"));
   if (!state.profielen.some((p) => p.id === bewaard)) {
-    const eigen = state.profielen.find((p) => !p.is_demo) || state.profielen[0];
-    state.profielId = eigen ? eigen.id : null;
+    const eigen = state.profielen.find((p) => !p.is_demo);
+    const ingelogd = state.info && state.info.gebruiker && state.info.gebruiker.login;
+    // ingelogd zonder eigen profiel -> welkomscherm (niet stilletjes het demo-profiel)
+    state.profielId = eigen ? eigen.id : (ingelogd ? null : (state.profielen[0] || {}).id || null);
   } else state.profielId = bewaard;
   if (state.profielId) localStorage.setItem("myiq.profiel", state.profielId);
 }
@@ -65,7 +67,8 @@ function kop() {
   document.getElementById("kop").innerHTML = `
     <div class="kop-rij">
       <a href="#/" class="logo">My<b>IQ</b></a>
-      <label class="profielkeuze">Profiel <select id="profielSelect">${opts}<option value="nieuw">+ nieuw profiel…</option></select></label>
+      ${state.info && state.info.gebruiker && state.info.gebruiker.login ? `<span class="wie" title="${esc(state.info.gebruiker.login)}">${esc(state.info.gebruiker.naam || state.info.gebruiker.login.split("@")[0])}</span>` : ""}
+      <label class="profielkeuze">Profiel <select id="profielSelect">${state.profielId ? "" : '<option value="" selected disabled>— geen profiel —</option>'}${opts}<option value="nieuw">+ nieuw profiel…</option></select></label>
     </div>
     <nav>${nav.map(([href, t]) => `<a href="${href}" class="${h === href || (href !== "#/" && h.startsWith(href)) ? "actief" : ""}">${t}</a>`).join("")}</nav>`;
   document.getElementById("profielSelect").onchange = (e) => {
@@ -99,8 +102,10 @@ async function route() {
 }
 
 function toonWelkom() {
-  $app().innerHTML = `<section class="kaart"><h1>Welkom bij MyIQ</h1>
-    <p>Maak eerst een profiel aan.</p><a class="knop" href="#/instellingen/nieuw">Profiel aanmaken</a></section>`;
+  const naam = state.info && state.info.gebruiker && state.info.gebruiker.naam;
+  $app().innerHTML = `<section class="kaart"><h1>Welkom${naam ? ` ${esc(naam)}` : ""} bij MyIQ</h1>
+    <p>Maak eerst je eigen profiel aan. Je resultaten zijn alleen zichtbaar voor jou (je Tailscale-login).</p>
+    <a class="knop" href="#/instellingen/nieuw">Profiel aanmaken</a></section>`;
 }
 
 // ---------------------------------------------------------------- dashboard
@@ -529,7 +534,7 @@ function toonUitleg() {
 async function toonInstellingen(nieuw) {
   const p = huidigProfiel();
   const nieuwForm = `<section class="kaart"><h2>Nieuw profiel</h2><form id="nieuwProfiel">
-    <label class="veld">Naam <input name="naam" required maxlength="60"></label>
+    <label class="veld">Naam <input name="naam" required maxlength="60" value="${esc((state.info && state.info.gebruiker && state.info.gebruiker.naam) || "")}"></label>
     <label class="veld">Geboortejaar (voor latere leeftijdsnormering) <input name="geboortejaar" type="number" min="1900" max="2026" inputmode="numeric"></label>
     <p class="klein muted">Bedoeld voor volwassenen. Voor kinderen zijn aparte normen nodig (buiten v1).</p>
     <button class="knop">Aanmaken</button></form></section>`;
@@ -633,6 +638,6 @@ window.addEventListener("hashchange", route);
   try {
     state.info = await api("GET", "/api/info");
     await laadProfielen();
-  } catch (e) { $app().innerHTML = melding("Kan de server niet bereiken.", "fout"); return; }
+  } catch (e) { $app().innerHTML = melding(e.status === 403 ? esc(e.message) : "Kan de server niet bereiken.", "fout"); return; }
   route();
 })();

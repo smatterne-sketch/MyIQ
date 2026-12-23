@@ -31,8 +31,16 @@ Eenmalig op de homeserver: `sudo bash /opt/myiq/src/deploy/homeserver/agent-depl
 en voeg de getoonde key toe aan GitHub-repo **myiq** → Settings → Deploy keys (**alleen lezen**).
 Daarna kan de agent alleen **GitHub main** uitrollen (wat jij gemerged hebt) en de status lezen.
 
+## Meerdere gebruikers (bv. Sven en Petra)
+Elk profiel hoort bij één Tailscale-login: iedereen ziet alleen zijn eigen profielen en scores
+(plus het fictieve demo-profiel). Alleen de eigenaar ziet het vraagbank-beheer.
+1. Petra moet de app via Tailscale kunnen bereiken: in de Tailscale-admin het toestel **myiq**
+   delen met haar account (Machines → myiq → Share), of haar uitnodigen in je tailnet.
+2. Toegangslijst zetten (eerste login = eigenaar), vanaf de laptop:
+   `ssh sven@100.111.114.97 "bash /opt/myiq/src/deploy/homeserver/gebruikers.sh 'jouw-login=Sven' 'login-petra=Petra'"`
+   De adressen staan daarna alleen in `/opt/myiq/app.env` op de homeserver, niet in git.
+3. Profielen die al bestonden zonder login (van vóór deze versie) worden automatisch van de eigenaar.
+
 ## Goed om te weten
-- Iedereen in je tailnet kan de app openen en alle profielen zien (scores van gezinsleden dus ook).
-  Alleen het vraagbank-beheer is afgeschermd. Profielen per Tailscale-login afschermen kan later.
 - Data: `/opt/myiq/data/myiq.db` (SQLite) + back-ups. Nooit in git. Export per profiel kan in de app
   (CSV/JSON/Markdown).
